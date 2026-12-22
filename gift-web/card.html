@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="vi" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Món quà nhỏ dành riêng cho bạn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Default: Light Mode (Bright, airy, luxury stationery) */
+    :root {
+      --bg-1: #fffbeb;
+      --bg-2: #fef3c7;
+      --accent: #d97706;
+      --accent-2: #f43f5e;
+      --text: #1e293b;
+      --muted: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-border: rgba(15, 23, 42, 0.09);
+      --box-bg: rgba(248, 250, 252, 0.9);
+      --glow: rgba(217, 119, 6, 0.24);
+      --btn-text: #ffffff;
+      --env-bg: linear-gradient(145deg, #ffffff, #fff7ed);
+      --env-flap: linear-gradient(180deg, #ffedd5, #ffffff);
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    body[data-theme="love"] {
+      --bg-1: #fff1f2;
+      --bg-2: #ffe4e6;
+      --accent: #e11d48;
+      --accent-2: #fb7185;
+      --glow: rgba(225, 29, 72, 0.22);
+      --env-bg: linear-gradient(145deg, #ffffff, #fff1f2);
+      --env-flap: linear-gradient(180deg, #ffe4e6, #ffffff);
+    }
+
+    body[data-theme="birthday"] {
+      --bg-1: #f5f3ff;
+      --bg-2: #ede9fe;
+      --accent: #7c3aed;
+      --accent-2: #ec4899;
+      --glow: rgba(124, 58, 237, 0.22);
+      --env-bg: linear-gradient(145deg, #ffffff, #f5f3ff);
+      --env-flap: linear-gradient(180deg, #ede9fe, #ffffff);
+    }
+
+    body[data-theme="christmas"] {
+      --bg-1: #fef2f2;
+      --bg-2: #dcfce7;
+      --accent: #b91c1c;
+      --accent-2: #15803d;
+      --glow: rgba(185, 28, 28, 0.22);
+      --env-bg: linear-gradient(145deg, #ffffff, #fef2f2);
+      --env-flap: linear-gradient(180deg, #fee2e2, #ffffff);
+    }
+
+    body[data-theme="tet2027"] {
+      --bg-1: #fff7ed;
+      --bg-2: #fee2e2;
+      --accent: #dc2626;
+      --accent-2: #d97706;
+      --glow: rgba(220, 38, 38, 0.24);
+      --env-bg: linear-gradient(145deg, #ffffff, #fef2f2);
+      --env-flap: linear-gradient(180deg, #fde68a, #ffffff);
+    }
+
+    body[data-theme="thankyou"] {
+      --bg-1: #f0fdfa;
+      --bg-2: #ccfbf1;
+      --accent: #0f766e;
+      --accent-2: #0284c7;
+      --glow: rgba(15, 118, 110, 0.2);
+      --env-bg: linear-gradient(145deg, #ffffff, #f0fdfa);
+      --env-flap: linear-gradient(180deg, #ccfbf1, #ffffff);
+    }
+
+    /* Dark Mode Overrides */
+    html[data-mode="dark"] {
+      --bg-1: #090d1f;
+      --bg-2: #171e42;
+      --accent: #f6c967;
+      --accent-2: #ff7aa2;
+      --text: #f8fafc;
+      --muted: rgba(248, 250, 252, 0.72);
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --box-bg: rgba(0, 0, 0, 0.25);
+      --glow: rgba(246, 201, 103, 0.35);
+      --btn-text: #0f172a;
+      --env-bg: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05));
+      --env-flap: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.05));
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-mode="dark"] body[data-theme="love"] {
+      --bg-1: #1a0914;
+      --bg-2: #351026;
+      --accent: #ff6b9d;
+      --accent-2: #ffb3c6;
+      --glow: rgba(255, 107, 157, 0.38);
+    }
+
+    html[data-mode="dark"] body[data-theme="birthday"] {
+      --bg-1: #120c29;
+      --bg-2: #2b1854;
+      --accent: #ffd166;
+      --accent-2: #72efdd;
+      --glow: rgba(255, 209, 102, 0.35);
+    }
+
+    html[data-mode="dark"] body[data-theme="christmas"] {
+      --bg-1: #0b1c15;
+      --bg-2: #2a0f14;
+      --accent: #f87171;
+      --accent-2: #4ade80;
+      --glow: rgba(248, 113, 113, 0.35);
+    }
+
+    html[data-mode="dark"] body[data-theme="tet2027"] {
+      --bg-1: #23090a;
+      --bg-2: #4c1114;
+      --accent: #fbbf24;
+      --accent-2: #f87171;
+      --glow: rgba(251, 191, 36, 0.38);
+    }
+
+    html[data-mode="dark"] body[data-theme="thankyou"] {
+      --bg-1: #07191c;
+      --bg-2: #0f343d;
+      --accent: #2dd4bf;
+      --accent-2: #38bdf8;
+      --glow: rgba(45, 212, 191, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 72%);
+      overflow-x: hidden;
+      transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
+
+    .counter-card, .letter-card, .fx-btn, .mode-float, .cover-pill, .hero-badge {
+      transition: background-color 0.4s ease, border-color 0.4s ease, color 0.35s ease, box-shadow 0.4s ease, transform 0.2s ease;
+    }
+
+    svg.lucide {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* Full-bleed Theme Artwork Background */
+    #bg-art {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    #bg-art.active {
+      opacity: 1;
+    }
+
+    #bg-art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.58) 100%);
+      backdrop-filter: blur(2px);
+      transition: background 0.45s ease;
+    }
+
+    html[data-mode="dark"] #bg-art::after {
+      background: linear-gradient(180deg, rgba(9, 13, 31, 0.58) 0%, rgba(9, 13, 31, 0.76) 100%);
+    }
+
+    /* Floating Mode Toggle */
+    .mode-float {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 35;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Stage 1: Envelope Cover */
+    .cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 30%, var(--bg-2), var(--bg-1) 75%);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    body.has-bg-art .cover-screen {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(3px);
+    }
+
+    html[data-mode="dark"] body.has-bg-art .cover-screen {
+      background: rgba(9, 13, 31, 0.35);
+    }
+
+    .cover-screen.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .cover-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+
+    .cover-pill svg.lucide { width: 15px; height: 15px; }
+
+    .envelope-wrap {
+      position: relative;
+      width: 240px;
+      height: 165px;
+      margin-bottom: 28px;
+      cursor: pointer;
+      animation: floatY 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: var(--env-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow), 0 0 36px var(--glow);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: var(--env-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid var(--card-border);
+      transform-origin: top center;
+      transition: transform 0.6s ease;
+    }
+
+    .envelope-wrap.opening .envelope-flap {
+      transform: rotateX(160deg);
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--btn-text);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 22px var(--glow);
+      animation: pulseSeal 2s infinite;
+    }
+
+    .wax-seal svg.lucide { width: 24px; height: 24px; }
+
+    @keyframes pulseSeal {
+      0%, 100% { box-shadow: 0 6px 20px var(--glow), 0 0 0 0 var(--glow); }
+      50% { box-shadow: 0 6px 24px var(--glow), 0 0 0 14px rgba(255,255,255,0); }
+    }
+
+    .cover-to {
+      font-family: 'Dancing Script', cursive;
+      font-size: 36px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .cover-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 300px;
+      line-height: 1.55;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--btn-text);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 12px 28px var(--glow);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .open-btn:active { transform: scale(0.96); }
+
+    /* Stage 2: Main Content */
+    .main-container {
+      position: relative;
+      z-index: 5;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 44px 18px 48px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s;
+    }
+
+    .main-container.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Desktop 2-column greeting card spread */
+    @media (min-width: 860px) {
+      .main-container {
+        max-width: 980px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 36px 32px 28px;
+      }
+
+      .card-layout {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 32px;
+        align-items: center;
+      }
+
+      .hero {
+        text-align: left;
+        margin-bottom: 0;
+      }
+
+      .counter-card,
+      .letter-card,
+      .gallery-section,
+      .action-bar {
+        margin-bottom: 0;
+      }
+
+      .action-bar {
+        justify-content: flex-start;
+      }
+
+      .credit {
+        margin-top: 28px;
+      }
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 14px;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge svg.lucide { width: 15px; height: 15px; }
+
+    .hero-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(36px, 9vw, 50px);
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .hero-recipient {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 6px 14px 6px 12px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow), 0 0 22px var(--glow);
+      backdrop-filter: blur(12px);
+    }
+
+    .recipient-prefix {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .recipient-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--card-border);
+    }
+
+    .recipient-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: nameShimmer 4s linear infinite;
+    }
+
+    .recipient-name svg.lucide {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+      stroke: var(--accent);
+    }
+
+    @keyframes nameShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Counter Card */
+    .counter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 18px 14px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(14px);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .counter-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .counter-box {
+      background: var(--box-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 4px;
+    }
+
+    .counter-num {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .counter-unit {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Letter Card */
+    .letter-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 26px 22px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .letter-quote {
+      color: var(--accent);
+      opacity: 0.65;
+      margin-bottom: 10px;
+    }
+
+    .letter-body {
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: var(--text);
+      white-space: pre-line;
+      min-height: 90px;
+    }
+
+    .letter-sign {
+      margin-top: 20px;
+      text-align: right;
+      font-family: 'Dancing Script', cursive;
+      font-size: 27px;
+      color: var(--accent);
+    }
+
+    /* Polaroid Gallery */
+    .gallery-section { margin-bottom: 26px; }
+
+    .gallery-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .polaroid-grid.single {
+      grid-template-columns: 1fr;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .polaroid {
+      background: #ffffff;
+      color: #1e293b;
+      padding: 8px 8px 26px;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      transform: rotate(var(--rot, -2deg));
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.03);
+      z-index: 2;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 6px;
+      display: block;
+      background: #e2e8f0;
+    }
+
+    .polaroid-cap {
+      font-family: 'Dancing Script', cursive;
+      font-size: 17px;
+      text-align: center;
+      margin-top: 8px;
+      color: #334155;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .fx-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease;
+    }
+
+    .fx-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--btn-text);
+      border: none;
+      box-shadow: 0 10px 24px var(--glow);
+    }
+
+    .fx-btn:active { transform: scale(0.95); }
+
+    .credit {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .credit a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .preview-ribbon {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 35;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(8px);
+      display: none;
+    }
+
+    @media (max-width: 420px) {
+      body.is-preview .preview-ribbon,
+      body.is-preview .mode-float {
+        top: 48px;
+      }
+      body.is-preview .main-container {
+        padding-top: 86px;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* --- Design Style Variants (data-style) --- */
+    /* 1. Luxury Editorial */
+    body[data-style="luxury"] .hero-title,
+    body[data-style="luxury"] .cover-to {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      letter-spacing: -0.01em;
+    }
+
+    body[data-style="luxury"] .letter-card,
+    body[data-style="luxury"] .counter-card,
+    body[data-style="luxury"] .envelope-body {
+      border-radius: 8px;
+      border: 1.5px solid var(--accent);
+      box-shadow: inset 0 0 0 4px var(--card-bg), inset 0 0 0 5px var(--card-border), var(--shadow);
+    }
+
+    body[data-style="luxury"] .open-btn,
+    body[data-style="luxury"] .fx-btn,
+    body[data-style="luxury"] .hero-badge,
+    body[data-style="luxury"] .hero-recipient {
+      border-radius: 6px;
+    }
+
+    body[data-style="luxury"] .letter-sign {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 21px;
+    }
+
+    /* 2. Cute Scrapbook */
+    body[data-style="cute"] {
+      background-image: radial-gradient(var(--card-border) 1.4px, transparent 1.4px), radial-gradient(circle at top, var(--bg-2), var(--bg-1) 72%);
+      background-size: 22px 22px, 100% 100%;
+    }
+
+    body[data-style="cute"] .letter-card,
+    body[data-style="cute"] .counter-card,
+    body[data-style="cute"] .envelope-body {
+      border-radius: 28px;
+      border: 2px dashed var(--accent);
+      box-shadow: 0 10px 0 var(--glow), var(--shadow);
+    }
+
+    body[data-style="cute"] .counter-box {
+      border-radius: 18px;
+      border: 1.5px dashed var(--card-border);
+    }
+
+    body[data-style="cute"] .open-btn,
+    body[data-style="cute"] .fx-btn.primary {
+      box-shadow: 0 6px 0 var(--glow);
+    }
+
+    /* 3. Neon Glow */
+    body[data-style="neon"] .letter-card,
+    body[data-style="neon"] .counter-card,
+    body[data-style="neon"] .envelope-body {
+      border-radius: 16px;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 18px var(--glow), 0 0 38px var(--glow), inset 0 0 14px rgba(255, 255, 255, 0.06);
+    }
+
+    body[data-style="neon"] .hero-title,
+    body[data-style="neon"] .cover-to,
+    body[data-style="neon"] .counter-num {
+      text-shadow: 0 0 16px var(--glow), 0 0 32px var(--glow);
+    }
+
+    body[data-style="neon"] .counter-box {
+      border: 1px solid var(--accent);
+      box-shadow: inset 0 0 12px var(--glow);
+    }
+  </style>
+</head>
+<body data-theme="newyear2027">
+  <div id="bg-art" aria-hidden="true"></div>
+  <canvas id="fx-canvas"></canvas>
+  <div class="preview-ribbon" id="previewRibbon">BẢN XEM THỬ</div>
+
+  <button class="mode-float" id="modeToggle" aria-label="Chuyển chế độ sáng tối" title="Chuyển chế độ Sáng / Tối">
+    <i data-lucide="moon"></i>
+  </button>
+
+  <!-- Stage 1: Cover Envelope -->
+  <section class="cover-screen" id="coverScreen">
+    <div class="cover-pill" id="coverBadge">
+      <i data-lucide="sparkles"></i>
+      <span>Bạn có một món quà đặc biệt</span>
+    </div>
+    <div class="envelope-wrap" id="envelopeWrap" role="button" aria-label="Mở thiệp">
+      <div class="envelope-body">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal" id="sealIcon"><i data-lucide="gift"></i></div>
+      </div>
+    </div>
+    <h1 class="cover-to" id="coverTo">Gửi riêng cho Bạn</h1>
+    <p class="cover-sub" id="coverSub">Có một người đã chuẩn bị đôi lời nhắn nhủ dành riêng cho bạn...</p>
+    <button class="open-btn" id="openBtn">
+      <i data-lucide="mail-open"></i>
+      <span>Chạm để mở quà</span>
+    </button>
+  </section>
+
+  <!-- Stage 2: Main Interactive Card -->
+  <main class="main-container" id="mainContainer">
+    <div class="card-layout">
+      <div class="col-left">
+        <header class="hero">
+          <div class="hero-badge" id="heroBadge">
+            <i data-lucide="sparkles"></i>
+            <span>Happy New Year 2027</span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">Chúc Mừng Năm Mới 2027</h1>
+          <p class="hero-recipient" id="heroRecipient">Dành tặng người đặc biệt nhất</p>
+        </header>
+
+        <section class="counter-card" id="counterCard">
+          <div class="counter-label" id="counterLabel">Đếm ngược tới khoảnh khắc 2027</div>
+          <div class="counter-grid">
+            <div class="counter-box">
+              <div class="counter-num" id="cDays">00</div>
+              <div class="counter-unit">Ngày</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="cHours">00</div>
+              <div class="counter-unit">Giờ</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="cMins">00</div>
+              <div class="counter-unit">Phút</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="cSecs">00</div>
+              <div class="counter-unit">Giây</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="action-bar">
+          <button class="fx-btn primary" id="burstBtn">
+            <i data-lucide="sparkles"></i>
+            <span>Bắn thêm pháo hoa</span>
+          </button>
+          <button class="fx-btn" id="soundBtn">
+            <i data-lucide="volume-2"></i>
+            <span>Bật giai điệu</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <section class="letter-card">
+          <div class="letter-quote"><i data-lucide="quote"></i></div>
+          <div class="letter-body" id="letterBody"></div>
+          <div class="letter-sign" id="letterSign">— Từ một người thương bạn</div>
+        </section>
+
+        <section class="gallery-section" id="gallerySection" style="display: none;">
+          <div class="gallery-title">
+            <i data-lucide="camera"></i>
+            <span>Những khoảnh khắc đáng nhớ</span>
+          </div>
+          <div class="polaroid-grid" id="polaroidGrid"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="credit">
+      Muốn tự tạo 1 web quà tặng như này cho người thương? <a href="create.html">Tự tạo ngay tại đây</a>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // --- Mode Toggle (Light / Dark) ---
+    const root = document.documentElement;
+    const modeToggle = document.getElementById('modeToggle');
+
+    function applyMode(mode) {
+      root.setAttribute('data-mode', mode);
+      localStorage.setItem('linkqua_mode', mode);
+      modeToggle.innerHTML = mode === 'dark'
+        ? '<i data-lucide="sun"></i>'
+        : '<i data-lucide="moon"></i>';
+      lucide.createIcons();
+    }
+
+    applyMode(localStorage.getItem('linkqua_mode') || 'light');
+    modeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+      if (!document.startViewTransition) {
+        applyMode(next);
+        return;
+      }
+      const rect = modeToggle.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const maxRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+      const transition = document.startViewTransition(() => applyMode(next));
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${maxRadius}px at ${x}px ${y}px)`
+            ]
+          },
+          {
+            duration: 550,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      });
+    });
+
+    // --- 1. Theme Presets ---
+    const PRESETS = {
+      newyear2027: {
+        theme: 'newyear2027',
+        to: 'Minh Anh',
+        from: 'Hoàng Nam',
+        title: 'Chúc Mừng Năm Mới 2027',
+        badge: 'Happy New Year 2027',
+        date: '2027-01-01T00:00:00',
+        message: 'Cảm ơn cậu vì đã đồng hành và mang lại thật nhiều niềm vui trong suốt năm 2026 vừa qua.\n\nBước sang 2027, chúc cậu luôn rạng rỡ, bình an, làm gì cũng suôn sẻ và gặp thật nhiều điều dịu dàng.\n\nMong rằng năm mới này chúng mình vẫn sẽ ở bên nhau thật lâu nhé!',
+        photos: []
+      },
+      love: {
+        theme: 'love',
+        to: 'Bé Mỡ của anh',
+        from: 'Anh người yêu',
+        title: 'Cảm Ơn Vì Đã Đến Bên Anh',
+        badge: 'Kỷ Niệm Của Chúng Mình',
+        date: '2025-06-14T00:00:00',
+        message: 'Mỗi ngày ở bên em đều là một ngày đáng nhớ. Cảm ơn em đã luôn lắng nghe, chia sẻ và làm thế giới của anh trở nên ấm áp hơn rất nhiều.\n\nDù sau này có bận rộn đến đâu, anh vẫn muốn cùng em đi qua thêm thật nhiều mùa nữa. Thương em nhiều lắm!',
+        photos: []
+      },
+      birthday: {
+        theme: 'birthday',
+        to: 'Thảo Vy',
+        from: 'Hội bạn thân',
+        title: 'Chúc Mừng Sinh Nhật!',
+        badge: 'Happy Birthday',
+        date: '',
+        message: 'Chúc mừng sinh nhật cô gái tuyệt vời nhất!\n\nTuổi mới chúc cậu lúc nào cũng tràn đầy năng lượng, bình an, vui vẻ và đạt được mọi mục tiêu đã đặt ra.\n\nHôm nay nhớ ước một điều thật to nhé!',
+        photos: []
+      },
+      christmas: {
+        theme: 'christmas',
+        to: 'Khánh Linh',
+        from: 'Tuấn Kiệt',
+        title: 'Giáng Sinh An Lành',
+        badge: 'Merry Christmas',
+        date: '2026-12-25T00:00:00',
+        message: 'Giáng Sinh lại về rồi! Chúc cậu một mùa Noel thật ấm áp, an lành và luôn giữ nụ cười rạng rỡ trên môi.\n\nMong rằng mọi điều dịu dàng nhất mùa đông này sẽ tìm đến bên cậu nhé!',
+        photos: []
+      },
+      tet2027: {
+        theme: 'tet2027',
+        to: 'Gia đình thân yêu',
+        from: 'Con trai út',
+        title: 'Chúc Mừng Năm Mới Đinh Mùi',
+        badge: 'Xuân Đinh Mùi 2027',
+        date: '2027-02-06T00:00:00',
+        message: 'Chúc mừng năm mới Xuân Đinh Mùi 2027!\n\nKính chúc mọi người một năm mới An Khang Thịnh Vượng, Vạn Sự Như Ý, sức khỏe dồi dào và gia đình lúc nào cũng đầy ắp tiếng cười!',
+        photos: []
+      },
+      thankyou: {
+        theme: 'thankyou',
+        to: 'Người bạn tuyệt vời',
+        from: 'Một người luôn quý bạn',
+        title: 'Cảm Ơn Vì Tất Cả',
+        badge: 'Lời Cảm Ơn Chân Thành',
+        date: '',
+        message: 'Cảm ơn cậu vì đã luôn ở đó, lắng nghe và đồng hành cùng tớ trong những lúc cần nhất.\n\nChúc cậu mỗi ngày trôi qua đều thật nhẹ nhàng, bình yên và gặp thật nhiều may mắn nhé!',
+        photos: []
+      }
+    };
+
+    const THEME_META = {
+      newyear2027: {
+        icon: 'sparkles',
+        coverBadge: 'Lời chúc Năm Mới 2027 dành riêng cho bạn',
+        btnText: 'Bắn thêm pháo hoa',
+        counterLabel: 'Đếm ngược tới năm mới 2027',
+        toastMsg: 'Chúc bạn một năm 2027 rực rỡ!'
+      },
+      love: {
+        icon: 'heart',
+        coverBadge: 'Có một bức thư tình gửi riêng cho bạn',
+        btnText: 'Gửi thêm trái tim',
+        counterLabel: 'Chúng mình đã bên nhau được',
+        toastMsg: 'Đã gửi một cái ôm thật chặt!'
+      },
+      birthday: {
+        icon: 'cake',
+        coverBadge: 'Một món quà sinh nhật bí mật đang chờ bạn',
+        btnText: 'Tung thêm pháo giấy',
+        counterLabel: 'Chúc tuổi mới thật rực rỡ',
+        toastMsg: 'Chúc mừng sinh nhật thật vui vẻ!'
+      },
+      christmas: {
+        icon: 'snowflake',
+        coverBadge: 'Lời chúc Giáng Sinh ấm áp dành riêng cho bạn',
+        btnText: 'Thả thêm ánh sao Noel',
+        counterLabel: 'Đếm ngược tới đêm Giáng Sinh',
+        toastMsg: 'Giáng Sinh an lành và thật ấm áp nhé!'
+      },
+      tet2027: {
+        icon: 'sun',
+        coverBadge: 'Thiệp chúc Tết Đinh Mùi 2027 gửi riêng cho bạn',
+        btnText: 'Bắn pháo hoa đón Tết',
+        counterLabel: 'Đếm ngược tới Tết Nguyên Đán 2027',
+        toastMsg: 'Chúc Mừng Năm Mới — Vạn Sự Như Ý!'
+      },
+      thankyou: {
+        icon: 'flower-2',
+        coverBadge: 'Một lời cảm ơn nhỏ dành riêng cho bạn',
+        btnText: 'Gửi thêm năng lượng tích cực',
+        counterLabel: 'Cảm ơn vì đã luôn đồng hành',
+        toastMsg: 'Chúc bạn một ngày thật dịu dàng!'
+      }
+    };
+
+    // --- 2. Decode Data from URL ---
+    function decodeBase64Unicode(str) {
+      const normalized = str.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = normalized.length % 4 ? '='.repeat(4 - (normalized.length % 4)) : '';
+      const binary = atob(normalized + pad);
+      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    function loadCardData() {
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#d=')) {
+        try {
+          const parsed = JSON.parse(decodeBase64Unicode(hash.slice(3)));
+          const base = PRESETS[parsed.theme] || PRESETS.newyear2027;
+          return { ...base, ...parsed };
+        } catch (e) {
+          console.warn('Invalid card hash, falling back to preset', e);
+        }
+      }
+      const params = new URLSearchParams(window.location.search);
+      return PRESETS[params.get('theme')] || PRESETS.newyear2027;
+    }
+
+    let cardData = loadCardData();
+    let themeKey = THEME_META[cardData.theme] ? cardData.theme : 'newyear2027';
+    let meta = THEME_META[themeKey];
+
+    const DEFAULT_BG_BY_THEME = {
+      newyear2027: 'assets/bg-ny-river.jpg',
+      christmas: 'assets/bg-xmas-tree.jpg',
+      tet2027: 'assets/card-newyear.jpg',
+      love: 'assets/bg-love-sakura.jpg',
+      birthday: 'assets/bg-bday-balloons.jpg',
+      thankyou: 'assets/bg-love-sunset.jpg'
+    };
+
+    function renderCardState(data) {
+      cardData = data;
+      themeKey = THEME_META[cardData.theme] ? cardData.theme : 'newyear2027';
+      meta = THEME_META[themeKey];
+      const styleKey = ['classic', 'luxury', 'cute', 'neon'].includes(cardData.style) ? cardData.style : 'classic';
+      const bgVal = cardData.bg !== undefined ? cardData.bg : DEFAULT_BG_BY_THEME[themeKey];
+
+      document.body.dataset.theme = themeKey;
+      document.body.dataset.style = styleKey;
+
+      const bgEl = document.getElementById('bg-art');
+      const isValidBgAsset = bgVal && /^assets\/[a-z0-9\-]+\.jpg$/i.test(bgVal);
+      const isValidBgData = bgVal && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(bgVal);
+      if (bgVal && bgVal !== 'none' && (isValidBgAsset || isValidBgData)) {
+        bgEl.style.backgroundImage = `url("${bgVal}")`;
+        bgEl.classList.add('active');
+        document.body.classList.add('has-bg-art');
+      } else {
+        bgEl.style.backgroundImage = '';
+        bgEl.classList.remove('active');
+        document.body.classList.remove('has-bg-art');
+      }
+      document.title = `${cardData.title} — Gửi ${cardData.to}`;
+      document.getElementById('coverBadge').innerHTML = `<i data-lucide="${meta.icon}"></i><span>${meta.coverBadge}</span>`;
+      document.getElementById('sealIcon').innerHTML = `<i data-lucide="${meta.icon}"></i>`;
+      document.getElementById('coverTo').textContent = `Gửi ${cardData.to}`;
+      document.getElementById('coverSub').textContent = `${cardData.from} đã chuẩn bị một món quà nhỏ dành riêng cho bạn...`;
+      document.getElementById('heroBadge').innerHTML = `<i data-lucide="${meta.icon}"></i><span>${cardData.badge || PRESETS[themeKey].badge}</span>`;
+      document.getElementById('heroTitle').textContent = cardData.title;
+      const recipientEl = document.getElementById('heroRecipient');
+      recipientEl.innerHTML = `
+        <span class="recipient-prefix">Dành riêng cho</span>
+        <span class="recipient-divider" aria-hidden="true"></span>
+        <span class="recipient-name"><i data-lucide="heart"></i><span id="recipientText"></span></span>
+      `;
+      document.getElementById('recipientText').textContent = cardData.to;
+      document.getElementById('letterSign').textContent = `— ${cardData.from}`;
+      document.getElementById('burstBtn').innerHTML = `<i data-lucide="${meta.icon}"></i><span>${meta.btnText}</span>`;
+      document.getElementById('counterLabel').textContent = meta.counterLabel;
+      lucide.createIcons();
+
+      // Render Polaroid photos
+      const section = document.getElementById('gallerySection');
+      const grid = document.getElementById('polaroidGrid');
+      grid.innerHTML = '';
+      grid.classList.remove('single');
+      const photos = Array.isArray(cardData.photos) ? cardData.photos.filter(p => p && p.url) : [];
+      if (photos.length > 0) {
+        section.style.display = 'block';
+        if (photos.length === 1) grid.classList.add('single');
+        const rotations = ['-2.5deg', '2deg', '1.8deg', '-2deg'];
+        photos.slice(0, 4).forEach((photo, idx) => {
+          const fig = document.createElement('figure');
+          fig.className = 'polaroid';
+          fig.style.setProperty('--rot', rotations[idx % rotations.length]);
+          const img = document.createElement('img');
+          img.src = photo.url;
+          img.alt = photo.caption || 'Kỷ niệm';
+          img.loading = 'lazy';
+          const cap = document.createElement('figcaption');
+          cap.className = 'polaroid-cap';
+          cap.textContent = photo.caption || `Khoảnh khắc #${idx + 1}`;
+          fig.appendChild(img);
+          fig.appendChild(cap);
+          grid.appendChild(fig);
+        });
+      } else {
+        section.style.display = 'none';
+      }
+    }
+
+    renderCardState(cardData);
+
+    // Show preview ribbon when embedded in create.html
+    const pageParams = new URLSearchParams(window.location.search);
+    if (pageParams.get('preview') === '1') {
+      document.body.classList.add('is-preview');
+      document.getElementById('previewRibbon').style.display = 'block';
+      // Receive live preview updates (including uploaded base64 images) directly via postMessage
+      window.addEventListener('message', (event) => {
+        if (!event.data || event.data.type !== 'LINKQUA_PREVIEW') return;
+        const payload = event.data.payload || {};
+        const base = PRESETS[payload.theme] || PRESETS.newyear2027;
+        renderCardState({ ...base, ...payload });
+        selectedMusic = cardData.music || DEFAULT_MUSIC_BY_THEME[themeKey] || 'wewish';
+        updateCounter();
+        // If card is already opened in preview, update letter text immediately
+        if (document.getElementById('mainContainer').classList.contains('visible')) {
+          document.getElementById('letterBody').textContent = cardData.message;
+        }
+      });
+    }
+
+    // Load paid card by short ID (?id=LQxxxxxx) from Netlify Function
+    const paidCardId = pageParams.get('id');
+    if (paidCardId) {
+      document.getElementById('coverTo').textContent = 'Đang mở món quà...';
+      document.getElementById('coverSub').textContent = 'Vui lòng chờ trong giây lát...';
+      document.getElementById('openBtn').disabled = true;
+      fetch(`/api/get-card?id=${encodeURIComponent(paidCardId)}`)
+        .then(async (res) => {
+          const payload = await res.json();
+          if (!res.ok) throw new Error(payload.error || 'Không tìm thấy thiệp');
+          const base = PRESETS[payload.theme] || PRESETS.newyear2027;
+          renderCardState({ ...base, ...payload });
+          selectedMusic = cardData.music || DEFAULT_MUSIC_BY_THEME[themeKey] || 'wewish';
+          updateCounter();
+          document.getElementById('openBtn').disabled = false;
+        })
+        .catch((err) => {
+          document.getElementById('coverTo').textContent = 'Thiệp chưa sẵn sàng';
+          document.getElementById('coverSub').textContent = err.message || 'Link thiệp không hợp lệ hoặc chưa thanh toán.';
+          const btn = document.getElementById('openBtn');
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="wand-2"></i><span>Tạo thiệp mới</span>';
+          btn.onclick = () => { window.location.href = 'create.html'; };
+          lucide.createIcons();
+        });
+    }
+
+    // --- 3. Counter Logic ---
+    const counterCard = document.getElementById('counterCard');
+    function updateCounter() {
+      if ((themeKey === 'birthday' || themeKey === 'thankyou') && !cardData.date) {
+        counterCard.style.display = 'none';
+        return;
+      }
+      counterCard.style.display = 'block';
+      const target = new Date(cardData.date || '2027-01-01T00:00:00').getTime();
+      if (Number.isNaN(target)) {
+        counterCard.style.display = 'none';
+        return;
+      }
+      const now = Date.now();
+      let diff = themeKey === 'love' ? Math.max(0, now - target) : target - now;
+      if (themeKey === 'newyear2027' && diff <= 0) {
+        document.getElementById('counterLabel').textContent = 'Chào mừng năm mới 2027 đã đến!';
+        diff = 0;
+      }
+      document.getElementById('cDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cSecs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // --- 4. Typewriter ---
+    function startTypewriter(text, el) {
+      el.textContent = '';
+      let i = 0;
+      const timer = setInterval(() => {
+        el.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(timer);
+      }, 24);
+    }
+
+    // --- 5. Warm Built-in Music Box Synthesizer (Accurate Melodies + Rhythm) ---
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlaying = false;
+
+    // [frequency in Hz, duration in ms]
+    const MELODIES = {
+      wewish: [
+        [392.00, 420], [523.25, 420], [523.25, 210], [587.33, 210], [523.25, 210], [493.88, 210],
+        [440.00, 420], [440.00, 420], [440.00, 420],
+        [587.33, 420], [587.33, 210], [659.25, 210], [587.33, 210], [523.25, 210],
+        [493.88, 420], [392.00, 420], [392.00, 420],
+        [659.25, 420], [659.25, 210], [698.46, 210], [659.25, 210], [587.33, 210],
+        [523.25, 420], [440.00, 420], [392.00, 210], [392.00, 210],
+        [440.00, 420], [587.33, 420], [493.88, 420], [523.25, 900]
+      ],
+      jingle: [
+        [659.25, 280], [659.25, 280], [659.25, 560],
+        [659.25, 280], [659.25, 280], [659.25, 560],
+        [659.25, 280], [783.99, 280], [523.25, 380], [587.33, 180], [659.25, 840],
+        [698.46, 280], [698.46, 280], [698.46, 380], [698.46, 180],
+        [698.46, 280], [659.25, 280], [659.25, 280], [659.25, 160], [659.25, 160],
+        [659.25, 280], [587.33, 280], [587.33, 280], [659.25, 280], [587.33, 560], [783.99, 640]
+      ],
+      romantic: [
+        [523.25, 520], [659.25, 520], [783.99, 520], [659.25, 520],
+        [587.33, 520], [739.99, 520], [880.00, 520], [739.99, 520],
+        [493.88, 520], [659.25, 520], [783.99, 520], [659.25, 520],
+        [440.00, 520], [523.25, 520], [659.25, 950]
+      ],
+      birthday: [
+        [392.00, 320], [392.00, 180], [440.00, 480], [392.00, 480], [523.25, 480], [493.88, 860],
+        [392.00, 320], [392.00, 180], [440.00, 480], [392.00, 480], [587.33, 480], [523.25, 860],
+        [392.00, 320], [392.00, 180], [783.99, 480], [659.25, 480], [523.25, 480], [493.88, 480], [440.00, 820],
+        [698.46, 320], [698.46, 180], [659.25, 480], [523.25, 480], [587.33, 480], [523.25, 900]
+      ]
+    };
+
+    const DEFAULT_MUSIC_BY_THEME = {
+      newyear2027: 'wewish',
+      love: 'romantic',
+      birthday: 'birthday',
+      christmas: 'jingle',
+      tet2027: 'wewish',
+      thankyou: 'romantic'
+    };
+
+    let selectedMusic = cardData.music || DEFAULT_MUSIC_BY_THEME[themeKey] || 'wewish';
+
+    function playNote(freq, durMs) {
+      if (!audioCtx || !freq) return;
+      const now = audioCtx.currentTime;
+      const decay = Math.max(0.45, (durMs / 1000) * 1.6);
+
+      // Warm music-box tone (fundamental + soft harmonic shimmer)
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const gain2 = audioCtx.createGain();
+
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.085, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+
+      gain2.gain.setValueAtTime(0.0001, now);
+      gain2.gain.linearRampToValueAtTime(0.018, now + 0.015);
+      gain2.gain.exponentialRampToValueAtTime(0.0001, now + decay * 0.55);
+
+      osc1.connect(gain);
+      osc2.connect(gain2);
+      gain.connect(audioCtx.destination);
+      gain2.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + decay + 0.05);
+      osc2.stop(now + decay + 0.05);
+    }
+
+    function toggleMusic(forceStart = false) {
+      const btn = document.getElementById('soundBtn');
+      if (selectedMusic === 'none') {
+        btn.style.display = 'none';
+        return;
+      }
+      if (isPlaying && !forceStart) {
+        clearTimeout(musicTimer);
+        isPlaying = false;
+        btn.innerHTML = '<i data-lucide="volume-x"></i><span>Bật giai điệu</span>';
+        lucide.createIcons();
+        return;
+      }
+      if (isPlaying && forceStart) return;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const notes = MELODIES[selectedMusic] || MELODIES.wewish;
+      let step = 0;
+      isPlaying = true;
+      btn.innerHTML = '<i data-lucide="volume-2"></i><span>Tắt giai điệu</span>';
+      lucide.createIcons();
+
+      function scheduleNext() {
+        if (!isPlaying) return;
+        const [freq, dur] = notes[step % notes.length];
+        playNote(freq, dur);
+        step++;
+        musicTimer = setTimeout(scheduleNext, dur);
+      }
+      scheduleNext();
+    }
+
+    // --- 6. Canvas Particle FX ---
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+
+    const particles = [];
+    const snowFlakes = Array.from({ length: 48 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 1.3 + Math.random() * 2.5,
+      speed: 0.45 + Math.random() * 1.1,
+      drift: (Math.random() - 0.5) * 0.5,
+      phase: Math.random() * Math.PI * 2,
+      opacity: 0.35 + Math.random() * 0.5
+    }));
+    const COLORS = {
+      newyear2027: ['#f59e0b', '#f43f5e', '#06b6d4', '#eab308', '#fb7185'],
+      love: ['#e11d48', '#f43f5e', '#fb7185', '#ec4899', '#fda4af'],
+      birthday: ['#7c3aed', '#ec4899', '#f59e0b', '#10b981', '#06b6d4'],
+      christmas: ['#dc2626', '#16a34a', '#fbbf24', '#f87171', '#ffffff'],
+      tet2027: ['#dc2626', '#f59e0b', '#fbbf24', '#ef4444', '#fde047'],
+      thankyou: ['#0d9488', '#0284c7', '#38bdf8', '#2dd4bf', '#a7f3d0']
+    };
+
+    function spawnBurst(x, y, count = 36) {
+      const palette = COLORS[themeKey];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 1.6 + Math.random() * 4.2;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.012,
+          size: themeKey === 'love' ? 6 + Math.random() * 5 : 2.8 + Math.random() * 3,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          kind: themeKey === 'love' ? 'heart' : (themeKey === 'birthday' ? 'confetti' : 'spark'),
+          rot: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function drawHeart(c, x, y, size) {
+      c.save();
+      c.translate(x, y);
+      c.beginPath();
+      const s = size * 0.5;
+      c.moveTo(0, s);
+      c.bezierCurveTo(-s * 1.6, -s * 0.4, -s * 0.8, -s * 1.8, 0, -s * 0.6);
+      c.bezierCurveTo(s * 0.8, -s * 1.8, s * 1.6, -s * 0.4, 0, s);
+      c.fill();
+      c.restore();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      const isDark = root.getAttribute('data-mode') === 'dark';
+
+      // Continuous gentle Christmas snowfall
+      for (const f of snowFlakes) {
+        f.y += f.speed;
+        f.phase += 0.015;
+        f.x += f.drift + Math.sin(f.phase) * 0.35;
+        if (f.y > H + 6) {
+          f.y = -6;
+          f.x = Math.random() * W;
+        }
+        if (f.x > W + 6) f.x = -6;
+        if (f.x < -6) f.x = W + 6;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = isDark
+          ? `rgba(255, 255, 255, ${f.opacity})`
+          : `rgba(148, 163, 184, ${f.opacity * 0.55})`;
+        ctx.fill();
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.kind === 'heart' ? -0.02 : 0.055;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        if (p.kind === 'heart') {
+          drawHeart(ctx, p.x, p.y, p.size);
+        } else if (p.kind === 'confetti') {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot += 0.12);
+          ctx.fillRect(-p.size, -p.size / 2, p.size * 2, p.size);
+          ctx.restore();
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    function startAmbientFx() {
+      spawnBurst(W * 0.5, H * 0.3, 55);
+      setTimeout(() => spawnBurst(W * 0.25, H * 0.25, 36), 350);
+      setTimeout(() => spawnBurst(W * 0.75, H * 0.28, 36), 700);
+      setInterval(() => {
+        spawnBurst(W * (0.18 + Math.random() * 0.64), H * (0.15 + Math.random() * 0.35), 24);
+      }, 2500);
+    }
+
+    // --- 7. Interactions ---
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function openGift() {
+      toggleMusic(true);
+      document.getElementById('envelopeWrap').classList.add('opening');
+      setTimeout(() => {
+        document.getElementById('coverScreen').classList.add('opened');
+        document.getElementById('mainContainer').classList.add('visible');
+        startAmbientFx();
+        startTypewriter(cardData.message, document.getElementById('letterBody'));
+      }, 320);
+    }
+
+    document.getElementById('openBtn').addEventListener('click', openGift);
+    document.getElementById('envelopeWrap').addEventListener('click', openGift);
+
+    document.getElementById('burstBtn').addEventListener('click', () => {
+      spawnBurst(W * 0.5, H * 0.35, 50);
+      spawnBurst(W * 0.25, H * 0.45, 30);
+      spawnBurst(W * 0.75, H * 0.45, 30);
+      showToast(meta.toastMsg);
+    });
+
+    document.getElementById('soundBtn').addEventListener('click', () => toggleMusic(false));
+
+    // Pause card music cleanly if user switches to another tab
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && isPlaying) toggleMusic(false);
+    });
+  </script>
+</body>
+</html>

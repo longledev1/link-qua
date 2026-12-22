@@ -1,0 +1,3 @@
+[build]
+  publish = "gift-web"
+  functions = "netlify/functions"

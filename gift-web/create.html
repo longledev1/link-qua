@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="vi" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkQuà Studio — Tự Tạo Thiệp Quà Tặng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-grad: radial-gradient(circle at 15% 0%, #fff1f2 0%, #f8fafc 45%, #eef2ff 100%);
+      --surface: #ffffff;
+      --input-bg: #f8fafc;
+      --border: #e2e8f0;
+      --accent: #e11d48;
+      --accent-2: #f59e0b;
+      --accent-soft: rgba(225, 29, 72, 0.08);
+      --text: #0f172a;
+      --muted: #64748b;
+      --btn-text: #ffffff;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 16px 36px rgba(225, 29, 72, 0.16);
+      --phone-border: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-border: #6ee7b7;
+      --ok-text: #047857;
+    }
+
+    html[data-mode="dark"] {
+      --bg: #0b1020;
+      --bg-grad: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0b1020 55%);
+      --surface: rgba(255, 255, 255, 0.05);
+      --input-bg: rgba(15, 23, 42, 0.85);
+      --border: rgba(255, 255, 255, 0.13);
+      --accent: #fb7185;
+      --accent-2: #fbbf24;
+      --accent-soft: rgba(251, 113, 133, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --btn-text: #0f172a;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 36px rgba(251, 113, 133, 0.22);
+      --phone-border: #1e293b;
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --ok-border: rgba(16, 185, 129, 0.38);
+      --ok-text: #6ee7b7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 20px 56px;
+      transition: background 0.4s ease, color 0.35s ease;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    ::view-transition-new(root) { z-index: 9999; }
+
+    svg.lucide { width: 17px; height: 17px; stroke-width: 2; flex-shrink: 0; }
+
+    /* Wide modern studio container */
+    .wrap { max-width: 1360px; margin: 0 auto; }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 19px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Horizontal Plan Switcher in Top Strip */
+    .plan-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+    }
+
+    .plan-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .plan-pill:hover { color: var(--text); }
+    .plan-pill.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--btn-text);
+    }
+
+    .plan-pill .tag-hot {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .back-link:hover { color: var(--text); border-color: var(--accent); }
+
+    .mode-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    /* Spacious 2-Column Studio Grid */
+    .layout {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .editor-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-sticky {
+      position: sticky;
+      top: 20px;
+    }
+
+    @media (max-width: 1020px) {
+      .panel-sticky { position: static; }
+    }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .sec-title h2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .sec-title h2 svg.lucide { color: var(--accent); }
+    .sec-sub { font-size: 12px; color: var(--muted); }
+
+    /* Visual Theme Grid (3 columns) */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .theme-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .theme-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .theme-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.12);
+    }
+
+    .theme-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .sw-ny { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .sw-xmas { background: linear-gradient(135deg, #dc2626, #15803d); }
+    .sw-tet { background: linear-gradient(135deg, #dc2626, #f59e0b); }
+    .sw-love { background: linear-gradient(135deg, #f43f5e, #ec4899); }
+    .sw-bday { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+    .sw-ty { background: linear-gradient(135deg, #0d9488, #0284c7); }
+
+    .theme-name { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .theme-tag { font-size: 11px; color: var(--muted); }
+
+    /* Artwork Thumbnail Picker (6 artworks per topic in 3x2 grid) */
+    .bg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .bg-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .bg-card {
+      padding: 6px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .bg-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .bg-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.14);
+    }
+
+    .bg-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, var(--surface), var(--input-bg));
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .bg-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bg-name { font-size: 11.5px; font-weight: 700; line-height: 1.25; }
+
+    /* Custom Background Upload Bar (59k) */
+    .upload-bg-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      border: 1.5px dashed var(--border);
+      background: var(--input-bg);
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .upload-bg-bar.has-file {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .upload-bg-bar.locked {
+      opacity: 0.72;
+    }
+
+    .btn-mini:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: var(--input-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .upload-bg-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .upload-bg-thumb {
+      width: 44px;
+      height: 32px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .upload-bg-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .upload-bg-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-mini.accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--btn-text);
+      border: none;
+    }
+
+    /* Polaroid Upload Dropzone Cards */
+    .photo-drop {
+      position: relative;
+      min-height: 112px;
+      border-radius: 9px;
+      border: 1.5px dashed var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .photo-drop:hover { border-color: var(--accent); color: var(--accent); }
+    .photo-drop.has-img {
+      min-height: 0;
+      border-style: solid;
+      background: var(--input-bg);
+      padding: 6px;
+    }
+
+    .photo-drop img {
+      width: 100%;
+      height: auto;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .photo-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      display: none;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .photo-drop.has-img .photo-remove { display: grid; }
+    .photo-drop.has-img .photo-placeholder { display: none; }
+
+    /* Design Style Selector (4 styles per theme) */
+    .style-label {
+      margin-top: 16px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .style-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .style-card {
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .style-card:hover { border-color: var(--accent); }
+    .style-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 6px 14px rgba(225, 29, 72, 0.12);
+    }
+
+    .style-preview-bar {
+      height: 28px;
+      border-radius: 7px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .sp-luxury { border-radius: 3px; border: 1.5px solid var(--accent); font-style: italic; font-family: Georgia, serif; }
+    .sp-cute { border-radius: 14px; border: 1.5px dashed var(--accent); }
+    .sp-neon { border: 1.5px solid var(--accent); box-shadow: 0 0 10px rgba(225, 29, 72, 0.35); }
+
+    .style-name { font-size: 12.5px; font-weight: 700; }
+    .style-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .custom-theme-banner {
+      margin-top: 12px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .custom-theme-banner:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .custom-theme-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .custom-theme-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .custom-theme-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Form Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 720px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 104px; resize: vertical; line-height: 1.55; }
+
+    /* Compact 2x2 Photo Cards */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width: 640px) {
+      .photo-grid { grid-template-columns: 1fr; }
+    }
+
+    .photo-slot {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .photo-slot input { background: var(--surface); font-size: 13px; padding: 8px 10px; }
+
+    .hint { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
+
+    /* Checkout Bar */
+    .checkout-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .price-tag {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--btn-text);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Preview Panel */
+    .device-switch {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+      width: fit-content;
+      margin: 0 auto 14px;
+    }
+
+    .device-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .device-tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--btn-text);
+    }
+
+    .device-tab svg.lucide { width: 15px; height: 15px; }
+
+    /* Realistic iPhone 16 Pro Mockup */
+    .iphone-mockup {
+      position: relative;
+      width: 326px;
+      height: 660px;
+      margin: 0 auto;
+      padding: 11px;
+      border-radius: 52px;
+      background: linear-gradient(145deg, #4b5563 0%, #1f2937 35%, #111827 70%, #374151 100%);
+      box-shadow:
+        0 26px 56px rgba(15, 23, 42, 0.28),
+        0 6px 18px rgba(15, 23, 42, 0.16),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.18),
+        inset 0 0 0 4px #09090b;
+    }
+
+    html[data-mode="dark"] .iphone-mockup {
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.22),
+        inset 0 0 0 4px #09090b;
+    }
+
+    /* Hardware side buttons */
+    .iphone-btn {
+      position: absolute;
+      width: 3px;
+      background: linear-gradient(180deg, #6b7280, #374151);
+      border-radius: 2px;
+    }
+    .iphone-btn.action { left: -3px; top: 102px; height: 24px; }
+    .iphone-btn.vol-up { left: -3px; top: 146px; height: 46px; }
+    .iphone-btn.vol-down { left: -3px; top: 204px; height: 46px; }
+    .iphone-btn.power { right: -3px; top: 168px; height: 68px; }
+
+    .iphone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 42px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .iphone-statusbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 12;
+      pointer-events: none;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    html[data-mode="dark"] .iphone-statusbar { color: #f8fafc; }
+
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 26px;
+      border-radius: 999px;
+      background: #09090b;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 9px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .island-cam {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #3b82f6 0%, #1e1b4b 45%, #09090b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ios-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ios-battery {
+      width: 22px;
+      height: 11px;
+      border: 1.5px solid currentColor;
+      border-radius: 3.5px;
+      padding: 1.5px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .ios-battery::after {
+      content: '';
+      position: absolute;
+      right: -3.5px;
+      width: 2px;
+      height: 4.5px;
+      border-radius: 0 1px 1px 0;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    .ios-battery-fill {
+      width: 82%;
+      height: 100%;
+      border-radius: 1.5px;
+      background: currentColor;
+    }
+
+    .iphone-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .iphone-home-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 114px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    html[data-mode="dark"] .iphone-home-bar {
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 400px) {
+      .iphone-mockup { width: 100%; max-width: 326px; height: 620px; }
+    }
+
+    .desktop-preview-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .desktop-preview-wrap.active { display: flex; }
+
+    .browser-frame {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--input-bg);
+      box-shadow: var(--shadow);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .browser-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .browser-dot:nth-child(1) { background: #fb7185; }
+    .browser-dot:nth-child(2) { background: #fbbf24; }
+    .browser-dot:nth-child(3) { background: #34d399; }
+
+    .browser-url {
+      margin-left: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--input-bg);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .desktop-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .desktop-viewport iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1040px;
+      height: 640px;
+      border: none;
+      transform-origin: top left;
+    }
+
+    /* Recent Paid Links Box */
+    .history-box {
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      display: none;
+    }
+
+    .history-box h4 {
+      font-size: 13px;
+      color: var(--ok-text);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 6px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .history-item a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+    /* Payment Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      text-align: center;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .modal h3 { font-size: 19px; margin-bottom: 6px; }
+    .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+    .qr-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px;
+      display: inline-block;
+      margin-bottom: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .qr-card img { width: 220px; height: 220px; display: block; object-fit: contain; }
+
+    .bank-info {
+      text-align: left;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+    }
+
+    .code-badge {
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    .support-note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .support-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+    .success-url {
+      background: var(--input-bg);
+      border: 1px solid var(--ok-border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      word-break: break-all;
+      margin: 12px 0;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-icon"><i data-lucide="gift"></i></span>
+        <span>LinkQuà Studio</span>
+      </a>
+
+      <!-- Flexible Plan Switcher right at the top -->
+      <div class="plan-bar" role="radiogroup" aria-label="Chọn gói dịch vụ">
+        <button type="button" class="plan-pill active" data-plan="basic">
+          <span>Gói Cơ Bản</span>
+          <strong>39k</strong>
+        </button>
+        <button type="button" class="plan-pill" data-plan="memory">
+          <span>Gói Kỷ Niệm</span>
+          <strong>59k</strong>
+          <span class="tag-hot">HOT</span>
+        </button>
+        <button type="button" class="plan-pill" data-plan="custom">
+          <i data-lucide="crown" style="width:14px;height:14px;"></i>
+          <span>Thiết Kế Riêng</span>
+          <strong>99k</strong>
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="mode-btn" id="modeToggle" aria-label="Chuyển chế độ sáng tối">
+          <i data-lucide="moon"></i>
+        </button>
+        <a class="back-link" href="index.html">
+          <i data-lucide="arrow-left"></i>
+          <span>Trang chủ</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Left: Spacious Studio Editor -->
+      <div class="editor-col">
+        <!-- Card 1: Visual Theme Picker -->
+        <section class="panel">
+          <div class="sec-title">
+            <h2><i data-lucide="palette"></i><span>1. Chọn chủ đề thiệp</span></h2>
+            <span class="sec-sub">6 chủ đề có sẵn — đổi trực tiếp không mất chữ</span>
+          </div>
+
+          <div class="theme-grid" id="themeGrid">
+            <button type="button" class="theme-card active" data-theme="newyear2027">
+              <span class="theme-swatch sw-ny"><i data-lucide="sparkles"></i></span>
+              <div>
+                <div class="theme-name">Năm Mới 2027</div>
+                <div class="theme-tag">Pháo hoa & Đếm ngược</div>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card" data-theme="christmas">
+              <span class="theme-swatch sw-xmas"><i data-lucide="snowflake"></i></span>
+              <div>
+                <div class="theme-name">Giáng Sinh</div>
+                <div class="theme-tag">Noel ấm áp & Tuyết</div>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card" data-theme="tet2027">
+              <span class="theme-swatch sw-tet"><i data-lucide="sun"></i></span>
+              <div>
+                <div class="theme-name">Tết Đinh Mùi</div>
+                <div class="theme-tag">Đỏ vàng rực rỡ</div>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card" data-theme="love">
+              <span class="theme-swatch sw-love"><i data-lucide="heart"></i></span>
+              <div>
+                <div class="theme-name">Tình Yêu</div>
+                <div class="theme-tag">Đếm ngày yêu & Tim</div>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card" data-theme="birthday">
+              <span class="theme-swatch sw-bday"><i data-lucide="cake"></i></span>
+              <div>
+                <div class="theme-name">Sinh Nhật</div>
+                <div class="theme-tag">Pháo giấy & Chúc mừng</div>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card" data-theme="thankyou">
+              <span class="theme-swatch sw-ty"><i data-lucide="flower-2"></i></span>
+              <div>
+                <div class="theme-name">Cảm Ơn</div>
+                <div class="theme-tag">Xanh ngọc tinh tế</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Artwork Picker: 6 illustrated backgrounds for the selected topic -->
+          <div class="style-label">
+            <span>Chọn hình nền / Artwork cho chủ đề này</span>
+            <span style="font-weight:500;">6 mẫu hình nền</span>
+          </div>
+          <div class="bg-grid" id="bgGrid"></div>
+
+          <!-- Custom Background Upload (Gói 59k) -->
+          <div class="upload-bg-bar" id="uploadBgBar">
+            <div class="upload-bg-left">
+              <div class="upload-bg-thumb" id="uploadBgThumb">
+                <i data-lucide="image-plus"></i>
+              </div>
+              <div>
+                <div style="font-size:12.5px; font-weight:700;" id="uploadBgTitle">Tải ảnh nền riêng từ máy của bạn</div>
+                <div style="font-size:11.5px; color:var(--muted);" id="uploadBgSub">Dành cho Gói Kỷ Niệm 59k — tự động nén nét & nhẹ</div>
+              </div>
+            </div>
+            <div class="upload-bg-actions">
+              <input type="file" id="customBgInput" accept="image/*" hidden />
+              <button type="button" class="btn-mini accent" id="uploadBgBtn">
+                <i data-lucide="upload" style="width:13px;height:13px;"></i>
+                <span>Chọn ảnh</span>
+              </button>
+              <button type="button" class="btn-mini" id="clearBgBtn" style="display:none;" title="Xóa ảnh nền riêng">
+                <i data-lucide="x" style="width:13px;height:13px;"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Style Picker: 4 visual designs for the selected theme -->
+          <div class="style-label">
+            <span>Chọn phong cách thiết kế cho chủ đề này</span>
+            <span style="font-weight:500;">4 kiểu có sẵn</span>
+          </div>
+          <div class="style-grid" id="styleGrid">
+            <button type="button" class="style-card active" data-style="classic">
+              <div class="style-preview-bar">Glass</div>
+              <div class="style-name">Kính Mờ</div>
+              <div class="style-desc">Mềm mại, hiện đại</div>
+            </button>
+
+            <button type="button" class="style-card" data-style="luxury">
+              <div class="style-preview-bar sp-luxury">Luxury</div>
+              <div class="style-name">Sang Trọng</div>
+              <div class="style-desc">Viền đôi & chữ Serif</div>
+            </button>
+
+            <button type="button" class="style-card" data-style="cute">
+              <div class="style-preview-bar sp-cute">Cute</div>
+              <div class="style-name">Dễ Thương</div>
+              <div class="style-desc">Nét đứt & Scrapbook</div>
+            </button>
+
+            <button type="button" class="style-card" data-style="neon">
+              <div class="style-preview-bar sp-neon">Glow</div>
+              <div class="style-name">Phát Sáng</div>
+              <div class="style-desc">Viền Neon nổi bật</div>
+            </button>
+          </div>
+
+          <!-- Upsell Banner for Custom Premium Themes -->
+          <button type="button" class="custom-theme-banner" id="customThemeUpsell">
+            <div class="custom-theme-left">
+              <span class="custom-theme-icon"><i data-lucide="crown"></i></span>
+              <div>
+                <div style="font-size:13.5px; font-weight:700;">Muốn giao diện cao cấp hơn hoặc thiết kế độc quyền?</div>
+                <div style="font-size:12px; color:var(--muted);">Đổi hiệu ứng 3D riêng, chèn nhạc MP3 theo yêu cầu, thêm album nhiều ảnh...</div>
+              </div>
+            </div>
+            <span class="custom-theme-pill">Yêu cầu riêng 99k →</span>
+          </button>
+        </section>
+
+        <!-- Card 2: Content & Personalization -->
+        <section class="panel">
+          <div class="sec-title">
+            <h2><i data-lucide="pen-line"></i><span>2. Nội dung cá nhân hóa</span></h2>
+          </div>
+
+          <div class="grid-3 field">
+            <div>
+              <label for="to">Tên người nhận *</label>
+              <input type="text" id="to" placeholder="VD: Minh Anh" value="Minh Anh" maxlength="60" />
+            </div>
+            <div>
+              <label for="from">Tên người gửi *</label>
+              <input type="text" id="from" placeholder="VD: Hoàng Nam" value="Hoàng Nam" maxlength="60" />
+            </div>
+            <div>
+              <label for="music">Nhạc nền hộp nhạc</label>
+              <select id="music">
+                <option value="wewish">We Wish You a Merry Christmas</option>
+                <option value="jingle">Jingle Bells (Giáng Sinh)</option>
+                <option value="romantic">Giai điệu Lãng Mạn</option>
+                <option value="birthday">Happy Birthday</option>
+                <option value="none">Không phát nhạc</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2 field">
+            <div>
+              <label for="title">Tiêu đề chính</label>
+              <input type="text" id="title" value="Chúc Mừng Năm Mới 2027" maxlength="100" />
+            </div>
+            <div>
+              <label for="date">Ngày mốc (Đếm ngược / Ngày bắt đầu yêu)</label>
+              <input type="date" id="date" value="2027-01-01" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Lời chúc gửi người thương *</label>
+            <textarea id="message" maxlength="1500">Cảm ơn cậu vì đã đồng hành cùng tớ suốt năm 2026 vừa qua.
+
+Chúc cậu năm mới 2027 thật nhiều sức khỏe, bình an, lúc nào cũng cười thật tươi và đạt được mọi ước mơ nhé!</textarea>
+          </div>
+
+          <div class="field">
+            <label for="buyerEmail">Email nhận bản sao link & mã QR (khuyên nhập để không bị mất link)</label>
+            <input type="email" id="buyerEmail" placeholder="VD: tenban@gmail.com" maxlength="120" />
+          </div>
+        </section>
+
+        <!-- Card 3: Photos (Shown for 59k & 99k) -->
+        <section class="panel" id="photosPanel" style="display: none;">
+          <div class="sec-title">
+            <h2><i data-lucide="images"></i><span>3. Album ảnh Polaroid (Gói Kỷ Niệm 59k)</span></h2>
+            <span class="sec-sub">Chọn trực tiếp từ điện thoại / máy tính (tối đa 4 ảnh)</span>
+          </div>
+
+          <div class="photo-grid" id="photoGrid">
+            <div class="photo-slot" data-slot="0">
+              <input type="file" class="photo-file" accept="image/*" hidden />
+              <div class="photo-drop" role="button" tabindex="0">
+                <div class="photo-placeholder" style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <i data-lucide="image-plus"></i>
+                  <span>Chọn ảnh kỷ niệm 1</span>
+                </div>
+                <img class="photo-preview-img" alt="" style="display:none;" />
+                <button type="button" class="photo-remove" aria-label="Xóa ảnh"><i data-lucide="x" style="width:13px;height:13px;"></i></button>
+              </div>
+              <input type="text" class="photo-cap" placeholder="Chú thích ảnh 1 (VD: Đà Lạt 2026)" />
+            </div>
+
+            <div class="photo-slot" data-slot="1">
+              <input type="file" class="photo-file" accept="image/*" hidden />
+              <div class="photo-drop" role="button" tabindex="0">
+                <div class="photo-placeholder" style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <i data-lucide="image-plus"></i>
+                  <span>Chọn ảnh kỷ niệm 2</span>
+                </div>
+                <img class="photo-preview-img" alt="" style="display:none;" />
+                <button type="button" class="photo-remove" aria-label="Xóa ảnh"><i data-lucide="x" style="width:13px;height:13px;"></i></button>
+              </div>
+              <input type="text" class="photo-cap" placeholder="Chú thích ảnh 2" />
+            </div>
+
+            <div class="photo-slot" data-slot="2">
+              <input type="file" class="photo-file" accept="image/*" hidden />
+              <div class="photo-drop" role="button" tabindex="0">
+                <div class="photo-placeholder" style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <i data-lucide="image-plus"></i>
+                  <span>Chọn ảnh kỷ niệm 3</span>
+                </div>
+                <img class="photo-preview-img" alt="" style="display:none;" />
+                <button type="button" class="photo-remove" aria-label="Xóa ảnh"><i data-lucide="x" style="width:13px;height:13px;"></i></button>
+              </div>
+              <input type="text" class="photo-cap" placeholder="Chú thích ảnh 3" />
+            </div>
+
+            <div class="photo-slot" data-slot="3">
+              <input type="file" class="photo-file" accept="image/*" hidden />
+              <div class="photo-drop" role="button" tabindex="0">
+                <div class="photo-placeholder" style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <i data-lucide="image-plus"></i>
+                  <span>Chọn ảnh kỷ niệm 4</span>
+                </div>
+                <img class="photo-preview-img" alt="" style="display:none;" />
+                <button type="button" class="photo-remove" aria-label="Xóa ảnh"><i data-lucide="x" style="width:13px;height:13px;"></i></button>
+              </div>
+              <input type="text" class="photo-cap" placeholder="Chú thích ảnh 4" />
+            </div>
+          </div>
+          <p class="hint">Ảnh chọn từ máy được tự động tối ưu dung lượng siêu nhẹ để tải nhanh trên điện thoại người nhận.</p>
+        </section>
+
+        <!-- Card 4: Custom Request Note (Shown for 99k) -->
+        <section class="panel" id="customNotePanel" style="display: none;">
+          <div class="sec-title">
+            <h2><i data-lucide="crown"></i><span>Yêu cầu thiết kế cao cấp riêng (Gói 99k)</span></h2>
+          </div>
+          <div class="field">
+            <label for="customNote">Mô tả ý tưởng của bạn (tone màu, nhạc riêng, hiệu ứng đặc biệt...)</label>
+            <textarea id="customNote" style="min-height: 82px;" placeholder="VD: Mình muốn nền bầu trời sao 3D, chèn bài nhạc riêng của tụi mình và thêm 8 ảnh kỷ niệm..."></textarea>
+          </div>
+        </section>
+
+        <!-- Checkout Bar -->
+        <div class="checkout-panel">
+          <div>
+            <div style="font-size:14px; font-weight:700;" id="planName">Gói Cơ Bản (Không kèm ảnh)</div>
+            <div style="font-size:12px; color:var(--muted);" id="planSub">Nhận link rút gọn riêng + Mã QR tự động sau 3 giây</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+            <div class="price-tag" id="priceTag">39.000đ</div>
+            <div class="btn-row">
+              <button class="btn btn-secondary" id="previewBtn" type="button">
+                <i data-lucide="refresh-cw"></i>
+                <span>Cập nhật xem thử</span>
+              </button>
+              <button class="btn btn-primary" id="checkoutBtn" type="button">
+                <i data-lucide="qr-code"></i>
+                <span id="checkoutLabel">Thanh toán 39.000đ</span>
+              </button>
+              <a class="btn btn-primary" id="customZaloBtn" href="https://zalo.me/0900000000" target="_blank" style="display: none;">
+                <i data-lucide="message-circle"></i>
+                <span>Nhắn Zalo thiết kế riêng</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="history-box" id="historyBox">
+          <h4><i data-lucide="check-circle-2"></i><span>Các thiệp bạn đã thanh toán gần đây</span></h4>
+          <div id="historyList"></div>
+        </div>
+
+        <!-- Lookup Paid Link by Order Code -->
+        <section class="panel" style="padding: 16px 20px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div style="font-size:13px; color:var(--muted);">
+              <strong style="color:var(--text);">Lỡ tắt mất trang sau khi chuyển khoản?</strong> Nhập mã đơn (<code>LQ...</code> trong nội dung CK) để lấy lại link:
+            </div>
+            <div style="display:flex; gap:8px; flex:1; min-width:240px; max-width:340px;">
+              <input type="text" id="lookupCodeInput" placeholder="Nhập mã đơn VD: LQ8A3F" maxlength="10" style="text-transform:uppercase; padding:8px 12px; font-size:13px;" />
+              <button type="button" class="btn btn-secondary" id="lookupBtn" style="padding:8px 14px; font-size:13px; white-space:nowrap;">
+                <i data-lucide="search" style="width:14px;height:14px;"></i>
+                <span>Lấy lại link</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Sticky Preview Panel -->
+      <aside class="panel panel-sticky">
+        <div class="sec-title" style="justify-content: center; margin-bottom: 12px;">
+          <h2><i data-lucide="eye"></i><span>Xem trước trực tiếp</span></h2>
+        </div>
+
+        <div class="device-switch" role="tablist" aria-label="Chọn giao diện xem thử">
+          <button class="device-tab active" id="tabMobile" type="button" role="tab" aria-selected="true">
+            <i data-lucide="smartphone"></i>
+            <span>Mobile</span>
+          </button>
+          <button class="device-tab" id="tabDesktop" type="button" role="tab" aria-selected="false">
+            <i data-lucide="monitor"></i>
+            <span>Desktop</span>
+          </button>
+        </div>
+
+        <div class="iphone-mockup" id="mobilePreviewWrap">
+          <span class="iphone-btn action" aria-hidden="true"></span>
+          <span class="iphone-btn vol-up" aria-hidden="true"></span>
+          <span class="iphone-btn vol-down" aria-hidden="true"></span>
+          <span class="iphone-btn power" aria-hidden="true"></span>
+
+          <div class="iphone-screen">
+            <div class="iphone-statusbar" aria-hidden="true">
+              <span>9:41</span>
+              <div class="dynamic-island">
+                <span class="island-cam"></span>
+              </div>
+              <div class="ios-icons">
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><rect x="0" y="6" width="2.4" height="4" rx="0.8"/><rect x="3.8" y="4.2" width="2.4" height="5.8" rx="0.8"/><rect x="7.6" y="2.2" width="2.4" height="7.8" rx="0.8"/><rect x="11.4" y="0" width="2.4" height="10" rx="0.8"/></svg>
+                <svg width="13" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2C5.2 0.8 10.8 0.8 14.5 4.2"/><path d="M4.3 7.2C6.4 5.2 9.6 5.2 11.7 7.2"/><circle cx="8" cy="10.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+                <span class="ios-battery"><span class="ios-battery-fill"></span></span>
+              </div>
+            </div>
+
+            <iframe id="previewFrameMobile" src="card.html?theme=newyear2027&preview=1" title="Xem trước iPhone"></iframe>
+            <div class="iphone-home-bar" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="desktop-preview-wrap" id="desktopPreviewWrap">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+              <span class="browser-url">linkqua.netlify.app/card.html (Bản Desktop)</span>
+            </div>
+            <div class="desktop-viewport" id="desktopViewport">
+              <iframe id="previewFrameDesktop" src="card.html?theme=newyear2027&preview=1" title="Xem trước Desktop"></iframe>
+            </div>
+          </div>
+          <button class="btn btn-secondary" id="openFullPreviewBtn" type="button" style="width:100%;">
+            <i data-lucide="maximize-2"></i>
+            <span>Mở xem thử Desktop toàn màn hình</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal-backdrop" id="payModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Đóng"><i data-lucide="x"></i></button>
+
+      <div id="payPendingView">
+        <h3>Quét mã VietQR để nhận link</h3>
+        <p class="modal-sub">Mở app ngân hàng bất kỳ và quét mã dưới đây — hệ thống tự mở khóa sau 3–5 giây.</p>
+
+        <div class="qr-card">
+          <img id="vietqrImg" alt="VietQR thanh toán" />
+        </div>
+
+        <div class="bank-info">
+          <div class="bank-row"><span>Ngân hàng</span><strong id="mBankName">-</strong></div>
+          <div class="bank-row"><span>Số tài khoản</span><strong id="mBankAcc">-</strong></div>
+          <div class="bank-row" id="mOwnerRow"><span>Chủ tài khoản</span><strong id="mBankOwner">-</strong></div>
+          <div class="bank-row"><span>Số tiền</span><strong id="mAmount" style="color:var(--accent);">-</strong></div>
+          <div class="bank-row">
+            <span>Nội dung CK (giữ nguyên)</span>
+            <span class="code-badge" id="mOrderCode">-</span>
+          </div>
+        </div>
+
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>Đang chờ thanh toán tự động...</span>
+        </div>
+
+        <!-- THAY LINK ZALO HỖ TRỢ THẬT CỦA BẠN Ở ĐÂY -->
+        <p class="support-note">
+          Đã chuyển khoản quá 1 phút nhưng chưa tự mở khóa?<br />
+          <a id="zaloSupportLink" href="https://zalo.me/0900000000" target="_blank">Nhắn Zalo hỗ trợ ngay</a> (gửi kèm mã đơn <strong id="mOrderCodeHelp">-</strong>).
+        </p>
+      </div>
+
+      <div id="paySuccessView" style="display: none;">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--ok-bg);color:var(--ok-text);display:grid;place-items:center;margin:0 auto 12px;">
+          <i data-lucide="check" style="width:28px;height:28px;"></i>
+        </div>
+        <h3>Thanh toán thành công!</h3>
+        <p class="modal-sub">Link thiệp riêng của bạn đã sẵn sàng để gửi cho người thương.</p>
+
+        <div class="success-url" id="finalLinkText"></div>
+
+        <div class="btn-row" style="justify-content:center; margin-bottom: 16px;">
+          <button class="btn btn-primary" id="copyFinalBtn" type="button">
+            <i data-lucide="copy"></i>
+            <span>Copy Link</span>
+          </button>
+          <a class="btn btn-secondary" id="openFinalBtn" href="#" target="_blank">
+            <i data-lucide="external-link"></i>
+            <span>Mở thiệp</span>
+          </a>
+        </div>
+
+        <div class="qr-card" style="margin-bottom: 6px;">
+          <img id="finalQrImg" alt="Mã QR gửi người nhận" style="width:160px;height:160px;" />
+        </div>
+        <p class="hint">Giữ hoặc chuột phải vào mã QR để lưu ảnh gửi tặng kèm cho người ấy.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mode toggle with circular ripple
+    const root = document.documentElement;
+    const modeToggle = document.getElementById('modeToggle');
+
+    function applyMode(mode) {
+      root.setAttribute('data-mode', mode);
+      localStorage.setItem('linkqua_mode', mode);
+      modeToggle.innerHTML = mode === 'dark' ? '<i data-lucide="sun"></i>' : '<i data-lucide="moon"></i>';
+      lucide.createIcons();
+      ['previewFrameMobile', 'previewFrameDesktop'].forEach((id) => {
+        const frame = document.getElementById(id);
+        try { frame.contentWindow.document.documentElement.setAttribute('data-mode', mode); } catch {}
+      });
+    }
+
+    applyMode(localStorage.getItem('linkqua_mode') || 'light');
+    modeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+      if (!document.startViewTransition) { applyMode(next); return; }
+      const rect = modeToggle.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const maxRadius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const transition = document.startViewTransition(() => applyMode(next));
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`] },
+          { duration: 550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      });
+    });
+
+    // 6 Theme Defaults
+    const DEFAULTS = {
+      newyear2027: {
+        title: 'Chúc Mừng Năm Mới 2027',
+        date: '2027-01-01',
+        music: 'wewish',
+        message: 'Cảm ơn cậu vì đã đồng hành cùng tớ suốt năm 2026 vừa qua.\n\nChúc cậu năm mới 2027 thật nhiều sức khỏe, bình an, lúc nào cũng cười thật tươi và đạt được mọi ước mơ nhé!'
+      },
+      christmas: {
+        title: 'Giáng Sinh An Lành',
+        date: '2026-12-25',
+        music: 'jingle',
+        message: 'Giáng Sinh lại về rồi! Chúc cậu một mùa Noel thật ấm áp, an lành và luôn giữ nụ cười rạng rỡ trên môi.\n\nMong rằng mọi điều dịu dàng nhất mùa đông này sẽ tìm đến bên cậu nhé!'
+      },
+      tet2027: {
+        title: 'Chúc Mừng Năm Mới Đinh Mùi',
+        date: '2027-02-06',
+        music: 'wewish',
+        message: 'Chúc mừng năm mới Xuân Đinh Mùi 2027!\n\nKính chúc mọi người một năm mới An Khang Thịnh Vượng, Vạn Sự Như Ý, sức khỏe dồi dào và gia đình lúc nào cũng đầy ắp tiếng cười!'
+      },
+      love: {
+        title: 'Cảm Ơn Vì Đã Đến Bên Anh',
+        date: '2025-06-14',
+        music: 'romantic',
+        message: 'Mỗi ngày ở bên em đều là một ngày đáng nhớ. Cảm ơn em đã luôn lắng nghe và làm thế giới của anh trở nên ấm áp hơn rất nhiều.\n\nThương em nhiều lắm!'
+      },
+      birthday: {
+        title: 'Chúc Mừng Sinh Nhật!',
+        date: '',
+        music: 'birthday',
+        message: 'Chúc mừng sinh nhật người tuyệt vời nhất!\n\nTuổi mới chúc cậu luôn rạng rỡ, bình an, vui vẻ và đạt được mọi điều mong ước nhé!'
+      },
+      thankyou: {
+        title: 'Cảm Ơn Vì Tất Cả',
+        date: '',
+        music: 'romantic',
+        message: 'Cảm ơn cậu vì đã luôn ở đó, lắng nghe và đồng hành cùng tớ trong những lúc cần nhất.\n\nChúc cậu mỗi ngày trôi qua đều thật nhẹ nhàng, bình yên và gặp thật nhiều may mắn nhé!'
+      }
+    };
+
+    const THEME_BACKGROUNDS = {
+      newyear2027: [
+        { id: 'assets/bg-ny-river.jpg', name: 'Pháo Hoa Bờ Sông' },
+        { id: 'assets/card-newyear.jpg', name: 'Phong Bì Ánh Kim' },
+        { id: 'assets/bg-tet-apricot.jpg', name: 'Lồng Đèn & Hoa Mai' },
+        { id: 'assets/bg-tet-peach.jpg', name: 'Nắng Xuân Hoa Đào' },
+        { id: 'assets/bg-xmas-village.jpg', name: 'Đêm Đông Tuyết Rơi' },
+        { id: 'none', name: 'Nền Trơn Tối Giản' }
+      ],
+      christmas: [
+        { id: 'assets/bg-xmas-tree.jpg', name: 'Cây Thông Ấm Áp' },
+        { id: 'assets/bg-xmas-garland.jpg', name: 'Vòng Lá & Quà Noel' },
+        { id: 'assets/bg-xmas-village.jpg', name: 'Làng Tuyết Noel' },
+        { id: 'assets/card-newyear.jpg', name: 'Ánh Sao Đêm Đông' },
+        { id: 'assets/bg-ny-river.jpg', name: 'Đêm Lễ Hội Lung Linh' },
+        { id: 'none', name: 'Nền Trơn Tối Giản' }
+      ],
+      tet2027: [
+        { id: 'assets/bg-tet-apricot.jpg', name: 'Hoa Mai Vàng Rực Rỡ' },
+        { id: 'assets/bg-tet-peach.jpg', name: 'Hoa Đào Nắng Sớm' },
+        { id: 'assets/card-newyear.jpg', name: 'Phong Bì Vàng Đỏ' },
+        { id: 'assets/bg-ny-river.jpg', name: 'Đèn Trời Giao Thừa' },
+        { id: 'assets/bg-love-sakura.jpg', name: 'Cánh Hoa Mùa Xuân' },
+        { id: 'none', name: 'Nền Trơn Tối Giản' }
+      ],
+      love: [
+        { id: 'assets/bg-love-sakura.jpg', name: 'Hoa Anh Đào' },
+        { id: 'assets/bg-love-sunset.jpg', name: 'Hoàng Hôn Biển' },
+        { id: 'assets/card-love.jpg', name: 'Thư Tình Ánh Nắng' },
+        { id: 'assets/bg-tet-peach.jpg', name: 'Sắc Hồng Mùa Xuân' },
+        { id: 'assets/bg-ny-river.jpg', name: 'Đêm Đèn Trời Lãng Mạn' },
+        { id: 'none', name: 'Nền Trơn Tối Giản' }
+      ],
+      birthday: [
+        { id: 'assets/bg-bday-balloons.jpg', name: 'Bóng Bay Mây Trời' },
+        { id: 'assets/bg-bday-cupcake.jpg', name: 'Cupcake & Pháo Bông' },
+        { id: 'assets/card-birthday.jpg', name: 'Bánh Kem & Hộp Quà' },
+        { id: 'assets/bg-ny-river.jpg', name: 'Pháo Hoa Rực Rỡ' },
+        { id: 'assets/bg-love-sunset.jpg', name: 'Hoàng Hôn Pastel' },
+        { id: 'none', name: 'Nền Trơn Tối Giản' }
+      ],
+      thankyou: [
+        { id: 'assets/bg-ty-meadow.jpg', name: 'Gió Xanh Bồ Công Anh' },
+        { id: 'assets/bg-love-sunset.jpg', name: 'Hoàng Hôn Dịu Êm' },
+        { id: 'assets/bg-love-sakura.jpg', name: 'Cánh Hoa Mùa Xuân' },
+        { id: 'assets/bg-tet-peach.jpg', name: 'Nắng Sớm Dịu Nhẹ' },
+        { id: 'assets/bg-bday-balloons.jpg', name: 'Mây Trời Tươi Sáng' },
+        { id: 'none', name: 'Nền Trơn Tối Giản' }
+      ]
+    };
+
+    let selectedTheme = 'newyear2027';
+    let selectedBg = THEME_BACKGROUNDS.newyear2027[0].id;
+    let customBgDataUrl = '';
+    const uploadedPhotos = ['', '', '', ''];
+    let selectedStyle = 'classic';
+    let selectedPlan = 'basic';
+    let latestPreviewUrl = 'card.html?theme=newyear2027&preview=1';
+
+    // Compress uploaded image directly in browser using Canvas (keeps payload tiny & crisp)
+    function compressImageFile(file, maxDim = 1280, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function encodeBase64Unicode(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      bytes.forEach(b => binary += String.fromCharCode(b));
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function collectFormData() {
+      const music = document.getElementById('music').value;
+      const to = document.getElementById('to').value.trim();
+      const from = document.getElementById('from').value.trim();
+      const title = document.getElementById('title').value.trim() || DEFAULTS[selectedTheme].title;
+      const dateVal = document.getElementById('date').value;
+      const message = document.getElementById('message').value.trim();
+      const email = (document.getElementById('buyerEmail')?.value || '').trim();
+
+      const photos = [];
+      if (selectedPlan !== 'basic') {
+        const caps = document.querySelectorAll('.photo-cap');
+        uploadedPhotos.forEach((dataUrl, i) => {
+          if (dataUrl) photos.push({ url: dataUrl, caption: caps[i] ? caps[i].value.trim() : '' });
+        });
+      }
+
+      const activeBg = (selectedPlan !== 'basic' && customBgDataUrl) ? customBgDataUrl : selectedBg;
+
+      return {
+        plan: selectedPlan,
+        theme: selectedTheme,
+        bg: activeBg,
+        style: selectedStyle,
+        music,
+        to,
+        from,
+        title,
+        date: dateVal ? `${dateVal}T00:00:00` : '',
+        message,
+        email,
+        photos
+      };
+    }
+
+    function scaleDesktopPreview() {
+      const viewport = document.getElementById('desktopViewport');
+      const iframe = document.getElementById('previewFrameDesktop');
+      if (!viewport || !iframe || viewport.clientWidth === 0) return;
+      const scale = viewport.clientWidth / 1040;
+      iframe.style.transform = `scale(${scale})`;
+      viewport.style.height = `${Math.round(640 * scale)}px`;
+    }
+
+    function pushPreviewToFrames(payload) {
+      ['previewFrameMobile', 'previewFrameDesktop'].forEach((id) => {
+        const frame = document.getElementById(id);
+        if (frame && frame.contentWindow) {
+          frame.contentWindow.postMessage({ type: 'LINKQUA_PREVIEW', payload }, '*');
+        }
+      });
+    }
+
+    function updatePreview() {
+      const data = collectFormData();
+      const previewPayload = {
+        ...data,
+        to: data.to || 'Minh Anh',
+        from: data.from || 'Hoàng Nam',
+        message: data.message || DEFAULTS[selectedTheme].message
+      };
+      // Send instant live update via postMessage (works smoothly with large base64 uploads)
+      pushPreviewToFrames(previewPayload);
+      // Keep a compact fallback URL for "Open Fullscreen" when no base64 images are attached
+      const hasDataUrl = (previewPayload.bg && previewPayload.bg.startsWith('data:')) ||
+        previewPayload.photos.some((p) => p.url && p.url.startsWith('data:'));
+      if (!hasDataUrl) {
+        const encoded = encodeBase64Unicode(JSON.stringify(previewPayload));
+        latestPreviewUrl = `card.html?preview=1#d=${encoded}`;
+      }
+      scaleDesktopPreview();
+    }
+
+    ['previewFrameMobile', 'previewFrameDesktop'].forEach((id) => {
+      document.getElementById(id).addEventListener('load', () => {
+        const data = collectFormData();
+        pushPreviewToFrames({
+          ...data,
+          to: data.to || 'Minh Anh',
+          from: data.from || 'Hoàng Nam',
+          message: data.message || DEFAULTS[selectedTheme].message
+        });
+      });
+    });
+
+    function renderBgOptions() {
+      const grid = document.getElementById('bgGrid');
+      const options = THEME_BACKGROUNDS[selectedTheme] || THEME_BACKGROUNDS.newyear2027;
+      if (!options.some((o) => o.id === selectedBg)) {
+        selectedBg = options[0].id;
+      }
+      grid.innerHTML = options.map((opt) => `
+        <button type="button" class="bg-card ${opt.id === selectedBg ? 'active' : ''}" data-bg="${opt.id}">
+          <div class="bg-thumb">
+            ${opt.id === 'none'
+              ? '<span>Nền trơn</span>'
+              : `<img src="${opt.id}" alt="${opt.name}" loading="lazy" />`}
+          </div>
+          <div class="bg-name">${opt.name}</div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.bg-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          selectedBg = card.dataset.bg;
+          // Clear custom uploaded bg if user switches back to a preset artwork
+          if (customBgDataUrl) clearCustomBg(false);
+          grid.querySelectorAll('.bg-card').forEach((c) => {
+            c.classList.toggle('active', c.dataset.bg === selectedBg);
+          });
+          updatePreview();
+        });
+      });
+    }
+
+    // Custom Background Upload Handlers (Gói 59k)
+    const customBgInput = document.getElementById('customBgInput');
+    const uploadBgBtn = document.getElementById('uploadBgBtn');
+    const clearBgBtn = document.getElementById('clearBgBtn');
+    const uploadBgBar = document.getElementById('uploadBgBar');
+    const uploadBgThumb = document.getElementById('uploadBgThumb');
+    const uploadBgTitle = document.getElementById('uploadBgTitle');
+    const uploadBgSub = document.getElementById('uploadBgSub');
+
+    function clearCustomBg(shouldRefresh = true) {
+      customBgDataUrl = '';
+      customBgInput.value = '';
+      uploadBgBar.classList.remove('has-file');
+      uploadBgThumb.innerHTML = '<i data-lucide="image-plus"></i>';
+      uploadBgTitle.textContent = 'Tải ảnh nền riêng từ máy của bạn';
+      uploadBgSub.textContent = 'Dành cho Gói Kỷ Niệm 59k — tự động nén nét & nhẹ';
+      clearBgBtn.style.display = 'none';
+      lucide.createIcons();
+      if (shouldRefresh) updatePreview();
+    }
+
+    uploadBgBtn.addEventListener('click', () => {
+      if (selectedPlan === 'basic') return;
+      customBgInput.click();
+    });
+
+    clearBgBtn.addEventListener('click', () => clearCustomBg(true));
+
+    customBgInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        uploadBgTitle.textContent = 'Đang tối ưu ảnh...';
+        customBgDataUrl = await compressImageFile(file, 1280, 0.78);
+        uploadBgBar.classList.add('has-file');
+        uploadBgThumb.innerHTML = `<img src="${customBgDataUrl}" alt="Ảnh nền riêng" />`;
+        uploadBgTitle.textContent = 'Đã chọn ảnh nền riêng (Gói 59k)';
+        uploadBgSub.textContent = file.name;
+        clearBgBtn.style.display = 'inline-flex';
+        document.querySelectorAll('.bg-card').forEach((c) => c.classList.remove('active'));
+        updatePreview();
+      } catch {
+        alert('Không thể đọc file ảnh này. Vui lòng chọn ảnh JPG/PNG khác nhé!');
+        clearCustomBg(false);
+      }
+    });
+
+    // Polaroid 4 Photo Slot Upload Handlers (Gói 59k)
+    document.querySelectorAll('.photo-slot').forEach((slot) => {
+      const idx = Number(slot.dataset.slot);
+      const fileInput = slot.querySelector('.photo-file');
+      const drop = slot.querySelector('.photo-drop');
+      const previewImg = slot.querySelector('.photo-preview-img');
+      const removeBtn = slot.querySelector('.photo-remove');
+
+      drop.addEventListener('click', (e) => {
+        if (e.target.closest('.photo-remove')) return;
+        fileInput.click();
+      });
+
+      removeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        uploadedPhotos[idx] = '';
+        fileInput.value = '';
+        previewImg.src = '';
+        previewImg.style.display = 'none';
+        drop.classList.remove('has-img');
+        updatePreview();
+      });
+
+      fileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const compressed = await compressImageFile(file, 720, 0.76);
+          uploadedPhotos[idx] = compressed;
+          previewImg.src = compressed;
+          previewImg.style.display = 'block';
+          drop.classList.add('has-img');
+          updatePreview();
+        } catch {
+          alert('Không thể đọc ảnh này. Vui lòng thử ảnh khác nhé!');
+        }
+      });
+    });
+
+    function selectTheme(themeKey, replaceDefaultText = true) {
+      if (!DEFAULTS[themeKey]) return;
+      const prevDefault = DEFAULTS[selectedTheme];
+      selectedTheme = themeKey;
+
+      document.querySelectorAll('.theme-card').forEach((card) => {
+        card.classList.toggle('active', card.dataset.theme === selectedTheme);
+      });
+
+      const options = THEME_BACKGROUNDS[selectedTheme] || THEME_BACKGROUNDS.newyear2027;
+      selectedBg = options[0].id;
+      renderBgOptions();
+
+      const d = DEFAULTS[selectedTheme];
+      // Preserve custom text if user already edited it; otherwise load new theme's default
+      if (replaceDefaultText) {
+        const titleInput = document.getElementById('title');
+        const msgInput = document.getElementById('message');
+        if (!titleInput.value.trim() || titleInput.value.trim() === prevDefault.title) {
+          titleInput.value = d.title;
+        }
+        if (!msgInput.value.trim() || msgInput.value.trim() === prevDefault.message) {
+          msgInput.value = d.message;
+        }
+        document.getElementById('date').value = d.date;
+        document.getElementById('music').value = d.music;
+      }
+      updatePreview();
+    }
+
+    function selectPlan(plan) {
+      selectedPlan = ['basic', 'memory', 'custom'].includes(plan) ? plan : 'basic';
+      document.querySelectorAll('.plan-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.plan === selectedPlan);
+      });
+
+      const photosPanel = document.getElementById('photosPanel');
+      const customPanel = document.getElementById('customNotePanel');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      const customZaloBtn = document.getElementById('customZaloBtn');
+      const planName = document.getElementById('planName');
+      const planSub = document.getElementById('planSub');
+      const priceTag = document.getElementById('priceTag');
+      const checkoutLabel = document.getElementById('checkoutLabel');
+
+      photosPanel.style.display = selectedPlan === 'basic' ? 'none' : 'block';
+      customPanel.style.display = selectedPlan === 'custom' ? 'block' : 'none';
+      checkoutBtn.style.display = selectedPlan === 'custom' ? 'none' : 'inline-flex';
+      customZaloBtn.style.display = selectedPlan === 'custom' ? 'inline-flex' : 'none';
+
+      // Lock custom background upload button on 39k basic plan
+      const isBasic = selectedPlan === 'basic';
+      uploadBgBtn.disabled = isBasic;
+      uploadBgBar.classList.toggle('locked', isBasic);
+      uploadBgBtn.classList.toggle('accent', !isBasic);
+      uploadBgBtn.innerHTML = isBasic
+        ? '<i data-lucide="lock" style="width:13px;height:13px;"></i><span>Chọn ảnh (59k)</span>'
+        : '<i data-lucide="upload" style="width:13px;height:13px;"></i><span>Chọn ảnh</span>';
+      lucide.createIcons();
+
+      if (selectedPlan === 'basic') {
+        planName.textContent = 'Gói Cơ Bản (Không kèm ảnh)';
+        planSub.textContent = 'Nhận link rút gọn riêng + Mã QR tự động sau 3 giây';
+        priceTag.textContent = '39.000đ';
+        checkoutLabel.textContent = 'Thanh toán 39.000đ';
+      } else if (selectedPlan === 'memory') {
+        planName.textContent = 'Gói Kỷ Niệm (Ảnh nền riêng + Tối đa 4 ảnh Polaroid)';
+        planSub.textContent = 'Nhận link rút gọn riêng + Mã QR tự động sau 3 giây';
+        priceTag.textContent = '59.000đ';
+        checkoutLabel.textContent = 'Thanh toán 59.000đ';
+      } else {
+        planName.textContent = 'Gói Thiết Kế Cao Cấp Theo Yêu Cầu';
+        planSub.textContent = 'Shop tư vấn, làm giao diện & hiệu ứng độc quyền qua Zalo';
+        priceTag.textContent = '99.000đ';
+      }
+      updatePreview();
+    }
+
+    // Events
+    document.querySelectorAll('.theme-card').forEach((card) => {
+      card.addEventListener('click', () => selectTheme(card.dataset.theme, true));
+    });
+
+    document.querySelectorAll('.style-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        selectedStyle = card.dataset.style;
+        document.querySelectorAll('.style-card').forEach((c) => {
+          c.classList.toggle('active', c.dataset.style === selectedStyle);
+        });
+        updatePreview();
+      });
+    });
+
+    document.querySelectorAll('.plan-pill').forEach((btn) => {
+      btn.addEventListener('click', () => selectPlan(btn.dataset.plan));
+    });
+
+    document.getElementById('customThemeUpsell').addEventListener('click', () => {
+      selectPlan('custom');
+      document.getElementById('customNotePanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('music').addEventListener('change', updatePreview);
+    document.getElementById('previewBtn').addEventListener('click', updatePreview);
+
+    // Mobile / Desktop preview switcher
+    const tabMobile = document.getElementById('tabMobile');
+    const tabDesktop = document.getElementById('tabDesktop');
+    const mobileWrap = document.getElementById('mobilePreviewWrap');
+    const desktopWrap = document.getElementById('desktopPreviewWrap');
+
+    function setPreviewDevice(device) {
+      const isDesktop = device === 'desktop';
+      tabMobile.classList.toggle('active', !isDesktop);
+      tabDesktop.classList.toggle('active', isDesktop);
+      tabMobile.setAttribute('aria-selected', String(!isDesktop));
+      tabDesktop.setAttribute('aria-selected', String(isDesktop));
+      mobileWrap.style.display = isDesktop ? 'none' : 'block';
+      desktopWrap.classList.toggle('active', isDesktop);
+      if (isDesktop) requestAnimationFrame(scaleDesktopPreview);
+    }
+
+    tabMobile.addEventListener('click', () => setPreviewDevice('mobile'));
+    tabDesktop.addEventListener('click', () => setPreviewDevice('desktop'));
+    window.addEventListener('resize', scaleDesktopPreview);
+    document.getElementById('openFullPreviewBtn').addEventListener('click', () => {
+      window.open(latestPreviewUrl, '_blank');
+    });
+
+    // Init from URL params (?theme=...&plan=...)
+    const urlParams = new URLSearchParams(window.location.search);
+    const initTheme = urlParams.get('theme');
+    if (initTheme && DEFAULTS[initTheme]) {
+      selectTheme(initTheme, true);
+    } else {
+      renderBgOptions();
+    }
+    selectPlan(urlParams.get('plan') || 'basic');
+
+    // History
+    function renderHistory() {
+      const list = JSON.parse(localStorage.getItem('linkqua_paid_links') || '[]');
+      const box = document.getElementById('historyBox');
+      const container = document.getElementById('historyList');
+      if (!list.length) { box.style.display = 'none'; return; }
+      box.style.display = 'block';
+      container.innerHTML = list.slice(0, 5).map(item => `
+        <div class="history-item">
+          <span>Gửi <strong>${item.to}</strong> (${item.code})</span>
+          <a href="${item.url}" target="_blank">Mở thiệp ↗</a>
+        </div>
+      `).join('');
+    }
+    renderHistory();
+
+    function savePaidHistory(code, to, url) {
+      const list = JSON.parse(localStorage.getItem('linkqua_paid_links') || '[]');
+      if (!list.some(i => i.code === code)) {
+        list.unshift({ code, to, url });
+        localStorage.setItem('linkqua_paid_links', JSON.stringify(list.slice(0, 10)));
+        renderHistory();
+      }
+    }
+
+    // Checkout & Auto Polling
+    let pollTimer = null;
+    const payModal = document.getElementById('payModal');
+
+    function closePaymentModal() {
+      payModal.classList.remove('open');
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    }
+    document.getElementById('closeModal').addEventListener('click', closePaymentModal);
+
+    // Recover paid link anytime using order code (LQxxxxxx)
+    document.getElementById('lookupBtn').addEventListener('click', async () => {
+      const code = (document.getElementById('lookupCodeInput').value || '').trim().toUpperCase();
+      if (!/^LQ[A-Z0-9]{6}$/.test(code)) {
+        alert('Mã đơn gồm 8 ký tự bắt đầu bằng LQ (VD: LQ8A3F). Bạn xem trong nội dung chuyển khoản nhé!');
+        return;
+      }
+      try {
+        const res = await fetch(`/api/order-status?code=${encodeURIComponent(code)}`);
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || 'Không tìm thấy mã đơn này.');
+          return;
+        }
+        if (data.status !== 'paid') {
+          alert('Đơn này chưa được xác nhận thanh toán. Nếu bạn vừa chuyển khoản, vui lòng đợi vài giây rồi thử lại hoặc nhắn Zalo hỗ trợ nhé!');
+          return;
+        }
+        payModal.classList.add('open');
+        showSuccess(code, 'Người thương');
+      } catch {
+        alert('Tính năng tra cứu đơn chỉ hoạt động sau khi deploy lên Netlify.');
+      }
+    });
+
+    function showSuccess(orderCode, toName) {
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      const finalUrl = `${window.location.origin}/card.html?id=${orderCode}`;
+      document.getElementById('payPendingView').style.display = 'none';
+      document.getElementById('paySuccessView').style.display = 'block';
+      document.getElementById('finalLinkText').textContent = finalUrl;
+      document.getElementById('openFinalBtn').href = finalUrl;
+      document.getElementById('finalQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(finalUrl)}`;
+      savePaidHistory(orderCode, toName, finalUrl);
+      lucide.createIcons();
+
+      document.getElementById('copyFinalBtn').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(finalUrl);
+          document.getElementById('copyFinalBtn').innerHTML = '<i data-lucide="check"></i><span>Đã copy!</span>';
+          lucide.createIcons();
+        } catch {
+          alert('Hãy bôi đen và copy link ở ô phía trên nhé!');
+        }
+      };
+    }
+
+    document.getElementById('checkoutBtn').addEventListener('click', async () => {
+      const data = collectFormData();
+      if (!data.to || !data.from || !data.message) {
+        alert('Vui lòng nhập đầy đủ Tên người nhận, Tên người gửi và Lời chúc nhé!');
+        return;
+      }
+
+      const btn = document.getElementById('checkoutBtn');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const order = await res.json();
+        if (!res.ok) {
+          alert(order.error || 'Không thể tạo đơn thanh toán lúc này.');
+          return;
+        }
+
+        document.getElementById('payPendingView').style.display = 'block';
+        document.getElementById('paySuccessView').style.display = 'none';
+        document.getElementById('vietqrImg').src = order.qrUrl;
+        document.getElementById('mBankName').textContent = order.bankName;
+        document.getElementById('mBankAcc').textContent = order.bankAcc;
+        document.getElementById('mOwnerRow').style.display = order.bankOwner ? 'flex' : 'none';
+        document.getElementById('mBankOwner').textContent = order.bankOwner || '';
+        document.getElementById('mAmount').textContent = `${Number(order.amount).toLocaleString('vi-VN')}đ`;
+        document.getElementById('mOrderCode').textContent = order.orderCode;
+        document.getElementById('mOrderCodeHelp').textContent = order.orderCode;
+        payModal.classList.add('open');
+        lucide.createIcons();
+
+        pollTimer = setInterval(async () => {
+          try {
+            const stRes = await fetch(`/api/order-status?code=${encodeURIComponent(order.orderCode)}`);
+            if (!stRes.ok) return;
+            const st = await stRes.json();
+            if (st.status === 'paid') showSuccess(order.orderCode, data.to);
+          } catch {}
+        }, 3000);
+      } catch {
+        alert('Chức năng thanh toán tự động chỉ hoạt động sau khi bạn deploy lên Netlify (hoặc chạy bằng netlify dev).');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

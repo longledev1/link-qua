@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="vi" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkQuà — Web Quà Tặng & Thiệp Tương Tác Cá Nhân Hóa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-grad: radial-gradient(circle at 20% 0%, #fff1f2 0%, #f8fafc 45%, #eef2ff 100%);
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-hover: #f43f5e;
+      --accent: #e11d48;
+      --accent-2: #f59e0b;
+      --accent-soft: rgba(225, 29, 72, 0.08);
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 40px rgba(225, 29, 72, 0.14);
+      --btn-text: #ffffff;
+    }
+
+    html[data-mode="dark"] {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0b1120 55%);
+      --surface: rgba(255, 255, 255, 0.05);
+      --surface-soft: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-hover: #fb7185;
+      --accent: #fb7185;
+      --accent-2: #fbbf24;
+      --accent-soft: rgba(251, 113, 133, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 16px 36px rgba(251, 113, 133, 0.2);
+      --btn-text: #0f172a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .card, .steps-box, .mode-btn, .btn-ghost, footer {
+      transition: background-color 0.4s ease, border-color 0.4s ease, color 0.35s ease, box-shadow 0.4s ease, transform 0.2s ease;
+    }
+
+    svg.lucide {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .mode-btn:hover { border-color: var(--border-hover); }
+    .mode-btn:active { transform: scale(0.95); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--btn-text);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 44px 0 56px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5.5vw, 48px);
+      font-weight: 800;
+      line-height: 1.2;
+      max-width: 740px;
+      margin: 0 auto 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 28px;
+      font-size: 15.5px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14.5px;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--btn-text);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-ghost:hover { border-color: var(--border-hover); }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .sec-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Demo Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+    }
+
+    .demo-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .demo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover .demo-thumb img {
+      transform: scale(1.06);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Pricing */
+    .price-card { position: relative; }
+
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .badge-hot {
+      position: absolute;
+      top: -13px;
+      right: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--btn-text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .badge-hot svg.lucide { width: 13px; height: 13px; }
+
+    .price {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 8px 0 14px;
+    }
+
+    .price span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .feat-list {
+      list-style: none;
+      margin-bottom: 22px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .feat-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .feat-list svg.lucide {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+    }
+
+    /* Steps */
+    .steps-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 24px 0 28px;
+    }
+
+    @media (max-width: 720px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+    }
+
+    .step-item h4 { font-size: 15px; margin-bottom: 4px; }
+    .step-item p { font-size: 13px; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      padding: 32px 0 44px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#">
+        <span class="brand-icon"><i data-lucide="gift"></i></span>
+        <span>LinkQuà</span>
+      </a>
+      <div class="nav-right">
+        <button class="mode-btn" id="musicToggle" aria-label="Bật tắt nhạc Giáng Sinh" title="Bật / Tắt nhạc Giáng Sinh">
+          <i data-lucide="volume-x"></i>
+        </button>
+        <button class="mode-btn" id="modeToggle" aria-label="Chuyển chế độ sáng tối" title="Chuyển chế độ Sáng / Tối">
+          <i data-lucide="moon"></i>
+        </button>
+        <a class="nav-cta" href="create.html">
+          <span>Tự tạo ngay</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="pill">
+        <i data-lucide="sparkles"></i>
+        <span>Bộ sưu tập Năm Mới 2027 & Valentine</span>
+      </div>
+      <h1>Tặng người thương món quà <span>không đụng hàng</span> chỉ bằng 1 đường link</h1>
+      <p>Web thiệp tương tác mở phong bì 3D, hiệu ứng pháo hoa, đếm ngược 2027 / đếm ngày yêu, kèm lời nhắn viết tay và album ảnh Polaroid tối ưu cho điện thoại.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="create.html">
+          <i data-lucide="wand-2"></i>
+          <span>Tự tạo thiệp ngay (39k)</span>
+        </a>
+        <a class="btn btn-ghost" href="#demos">
+          <i data-lucide="eye"></i>
+          <span>Xem thử 3 mẫu trước</span>
+        </a>
+      </div>
+    </header>
+
+    <section id="demos">
+      <div class="sec-head">
+        <h2>Trải nghiệm thử 3 mẫu bán chạy nhất</h2>
+        <p>Bấm vào từng mẫu để tự tay mở phong bì và trải nghiệm như người nhận thật</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="demo-thumb">
+              <img src="assets/card-newyear.jpg" alt="Mẫu Chúc Mừng Năm Mới 2027" loading="lazy" />
+            </div>
+            <h3>Chúc Mừng Năm Mới 2027</h3>
+            <p>Pháo hoa rực rỡ, đồng hồ đếm ngược tới 2027, phong bì tinh tế và lời chúc viết tay.</p>
+          </div>
+          <a class="btn btn-ghost" href="card.html?theme=newyear2027" target="_blank">
+            <span>Mở thử mẫu này</span>
+            <i data-lucide="external-link"></i>
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="demo-thumb">
+              <img src="assets/card-love.jpg" alt="Mẫu Kỷ Niệm Tình Yêu" loading="lazy" />
+            </div>
+            <h3>Kỷ Niệm Tình Yêu</h3>
+            <p>Hiệu ứng trái tim lãng mạn, tự động đếm số ngày đã bên nhau và khung ảnh Polaroid đôi.</p>
+          </div>
+          <a class="btn btn-ghost" href="card.html?theme=love" target="_blank">
+            <span>Mở thử mẫu này</span>
+            <i data-lucide="external-link"></i>
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="demo-thumb">
+              <img src="assets/card-birthday.jpg" alt="Mẫu Chúc Mừng Sinh Nhật" loading="lazy" />
+            </div>
+            <h3>Chúc Mừng Sinh Nhật</h3>
+            <p>Pháo giấy tưng bừng, giai điệu Happy Birthday dịu nhẹ và không gian lưu giữ ảnh kỷ niệm.</p>
+          </div>
+          <a class="btn btn-ghost" href="card.html?theme=birthday" target="_blank">
+            <span>Mở thử mẫu này</span>
+            <i data-lucide="external-link"></i>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="sec-head">
+        <h2>Bảng giá minh bạch</h2>
+        <p>Thanh toán 1 lần — Nhận link riêng và ảnh mã QR sau 5 phút</p>
+      </div>
+      <div class="grid-3">
+        <div class="card price-card">
+          <div>
+            <h3>Gói Cơ Bản</h3>
+            <div class="price">39.000đ <span>/ link</span></div>
+            <ul class="feat-list">
+              <li><i data-lucide="check"></i><span>Chọn 1 trong 3 chủ đề có sẵn</span></li>
+              <li><i data-lucide="check"></i><span>Cá nhân hóa tên người gửi & nhận</span></li>
+              <li><i data-lucide="check"></i><span>Lời chúc dài theo ý bạn</span></li>
+              <li><i data-lucide="check"></i><span>Hiệu ứng & giai điệu hộp nhạc</span></li>
+              <li><i data-lucide="check"></i><span>Tặng kèm ảnh mã QR tiện lợi</span></li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="create.html?plan=basic">Tự tạo gói 39k</a>
+        </div>
+
+        <div class="card price-card featured">
+          <div class="badge-hot">
+            <i data-lucide="flame"></i>
+            <span>BÁN CHẠY NHẤT</span>
+          </div>
+          <div>
+            <h3>Gói Kỷ Niệm</h3>
+            <div class="price">59.000đ <span>/ link</span></div>
+            <ul class="feat-list">
+              <li><i data-lucide="check"></i><span>Toàn bộ tính năng Gói Cơ Bản</span></li>
+              <li><i data-lucide="check"></i><span>Tải ảnh nền riêng từ điện thoại / máy tính</span></li>
+              <li><i data-lucide="check"></i><span>Tải tối đa 4 ảnh Polaroid + chú thích</span></li>
+              <li><i data-lucide="check"></i><span>Nhận link rút gọn tự động sau 3 giây</span></li>
+              <li><i data-lucide="check"></i><span>Tặng kèm ảnh mã QR xịn sò</span></li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="create.html?plan=memory">
+            <span>Tự tạo gói 59k</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="card price-card">
+          <div>
+            <h3>Gói Thiết Kế Riêng</h3>
+            <div class="price">99.000đ <span>/ link</span></div>
+            <ul class="feat-list">
+              <li><i data-lucide="check"></i><span>Toàn bộ tính năng Gói Kỷ Niệm</span></li>
+              <li><i data-lucide="check"></i><span>Đổi tone màu & hiệu ứng theo yêu cầu</span></li>
+              <li><i data-lucide="check"></i><span>Chèn lời chúc & nhiều ảnh hơn</span></li>
+              <li><i data-lucide="check"></i><span>Chỉnh sửa riêng đến khi bạn ưng ý</span></li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="create.html?plan=custom">Đặt thiết kế riêng (99k)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="steps-box">
+        <h2 style="font-size: 24px;">Tự tạo & nhận link tự động 24/7 chỉ trong 3 bước</h2>
+        <div class="steps-grid">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <h4>Tự thiết kế & Xem thử</h4>
+            <p>Chọn mẫu, nhạc nền, nhập tên, lời chúc và ảnh ngay trên web — xem trước trực tiếp ưng ý mới thanh toán.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <h4>Quét mã VietQR</h4>
+            <p>Quét QR chuyển khoản bằng bất kỳ app ngân hàng nào, hệ thống tự đối soát 24/7 không cần chờ rep.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <h4>Tự động mở khóa sau 3 giây</h4>
+            <p>Web tự hiện link rút gọn riêng + mã QR để bạn gửi ngay cho người thương!</p>
+          </div>
+        </div>
+
+        <!-- THAY LINK ZALO HỖ TRỢ THẬT CỦA BẠN Ở ĐÂY -->
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="create.html">
+            <i data-lucide="wand-2"></i>
+            <span>Bắt đầu tự tạo thiệp ngay</span>
+          </a>
+          <a class="btn btn-ghost" href="https://zalo.me/0900000000" target="_blank">
+            <i data-lucide="message-circle"></i>
+            <span>Zalo hỗ trợ / Thiết kế riêng</span>
+          </a>
+        </div>
+        <p style="font-size: 12px; color: var(--muted); margin-top: 14px;">
+          (Zalo hỗ trợ nếu bạn đã chuyển khoản nhưng chưa nhận được link — nhớ gửi kèm mã đơn <code>LQ...</code>)
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 LinkQuà — Món quà nhỏ, kỷ niệm lớn.
+    </footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const modeToggle = document.getElementById('modeToggle');
+
+    function applyMode(mode) {
+      root.setAttribute('data-mode', mode);
+      localStorage.setItem('linkqua_mode', mode);
+      modeToggle.innerHTML = mode === 'dark'
+        ? '<i data-lucide="sun"></i>'
+        : '<i data-lucide="moon"></i>';
+      lucide.createIcons();
+    }
+
+    const savedMode = localStorage.getItem('linkqua_mode') || 'light';
+    applyMode(savedMode);
+
+    modeToggle.addEventListener('click', (e) => {
+      const next = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+      if (!document.startViewTransition) {
+        applyMode(next);
+        return;
+      }
+      const rect = modeToggle.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const maxRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+      const transition = document.startViewTransition(() => applyMode(next));
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${maxRadius}px at ${x}px ${y}px)`
+            ]
+          },
+          {
+            duration: 550,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      });
+    });
+
+    // Gentle Christmas Snowfall Canvas
+    (function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = canvas.width = window.innerWidth;
+      let H = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 58 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1.4 + Math.random() * 2.8,
+        speed: 0.45 + Math.random() * 1.15,
+        drift: (Math.random() - 0.5) * 0.6,
+        phase: Math.random() * Math.PI * 2,
+        opacity: 0.35 + Math.random() * 0.5
+      }));
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, W, H);
+        const isDark = root.getAttribute('data-mode') === 'dark';
+        for (const f of flakes) {
+          f.y += f.speed;
+          f.phase += 0.015;
+          f.x += f.drift + Math.sin(f.phase) * 0.35;
+          if (f.y > H + 6) {
+            f.y = -6;
+            f.x = Math.random() * W;
+          }
+          if (f.x > W + 6) f.x = -6;
+          if (f.x < -6) f.x = W + 6;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark
+            ? `rgba(255, 255, 255, ${f.opacity})`
+            : `rgba(148, 163, 184, ${f.opacity * 0.65})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(drawSnow);
+      }
+      drawSnow();
+    })();
+
+    // Optional Christmas Music Box on Landing Page (Off by default)
+    (function initChristmasMusic() {
+      const btn = document.getElementById('musicToggle');
+      const NOTES = [
+        [392.00, 420], [523.25, 420], [523.25, 210], [587.33, 210], [523.25, 210], [493.88, 210],
+        [440.00, 420], [440.00, 420], [440.00, 420],
+        [587.33, 420], [587.33, 210], [659.25, 210], [587.33, 210], [523.25, 210],
+        [493.88, 420], [392.00, 420], [392.00, 420],
+        [659.25, 420], [659.25, 210], [698.46, 210], [659.25, 210], [587.33, 210],
+        [523.25, 420], [440.00, 420], [392.00, 210], [392.00, 210],
+        [440.00, 420], [587.33, 420], [493.88, 420], [523.25, 900]
+      ];
+      let audioCtx = null;
+      let timer = null;
+      let playing = false;
+      let idx = 0;
+
+      function playNote(freq, durMs) {
+        const now = audioCtx.currentTime;
+        const decay = Math.max(0.45, (durMs / 1000) * 1.6);
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const g1 = audioCtx.createGain();
+        const g2 = audioCtx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+        g1.gain.setValueAtTime(0.0001, now);
+        g1.gain.linearRampToValueAtTime(0.065, now + 0.02);
+        g1.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+        g2.gain.setValueAtTime(0.0001, now);
+        g2.gain.linearRampToValueAtTime(0.014, now + 0.015);
+        g2.gain.exponentialRampToValueAtTime(0.0001, now + decay * 0.55);
+        osc1.connect(g1);
+        osc2.connect(g2);
+        g1.connect(audioCtx.destination);
+        g2.connect(audioCtx.destination);
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + decay + 0.05);
+        osc2.stop(now + decay + 0.05);
+      }
+
+      function step() {
+        if (!playing) return;
+        const [f, d] = NOTES[idx % NOTES.length];
+        playNote(f, d);
+        idx++;
+        timer = setTimeout(step, d);
+      }
+
+      function startMusic() {
+        if (playing) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        const launch = () => {
+          if (playing || audioCtx.state !== 'running') return;
+          playing = true;
+          btn.innerHTML = '<i data-lucide="volume-2"></i>';
+          lucide.createIcons();
+          step();
+        };
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().then(launch).catch(() => {});
+        } else {
+          launch();
+        }
+      }
+
+      function stopMusic() {
+        playing = false;
+        clearTimeout(timer);
+        btn.innerHTML = '<i data-lucide="volume-x"></i>';
+        lucide.createIcons();
+      }
+
+      let userMuted = false;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (playing) {
+          userMuted = true;
+          stopMusic();
+        } else {
+          userMuted = false;
+          startMusic();
+        }
+      });
+
+      // Try immediate autoplay; if browser blocks it, unlock on first click/touch anywhere
+      startMusic();
+      const unlockOnce = () => {
+        if (!userMuted && !playing) startMusic();
+        if (playing || userMuted) {
+          window.removeEventListener('pointerdown', unlockOnce);
+          window.removeEventListener('keydown', unlockOnce);
+        }
+      };
+      window.addEventListener('pointerdown', unlockOnce);
+      window.addEventListener('keydown', unlockOnce);
+
+      // Pause landing page music when switching tabs or opening a demo card
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && playing) stopMusic();
+      });
+      document.querySelectorAll('a[href*="card.html"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (playing) stopMusic();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

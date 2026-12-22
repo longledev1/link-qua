@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="vi" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool Tạo Link Quà Tặng (30 Giây) — Nội Bộ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --input-bg: #f8fafc;
+      --border: #e2e8f0;
+      --accent: #e11d48;
+      --accent-2: #f59e0b;
+      --text: #0f172a;
+      --muted: #64748b;
+      --btn-text: #ffffff;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --result-bg: #ecfdf5;
+      --result-border: #6ee7b7;
+      --result-label: #047857;
+      --url-bg: #ffffff;
+      --phone-border: #cbd5e1;
+    }
+
+    html[data-mode="dark"] {
+      --bg: #0b1020;
+      --surface: rgba(255, 255, 255, 0.05);
+      --input-bg: rgba(15, 23, 42, 0.85);
+      --border: rgba(255, 255, 255, 0.13);
+      --accent: #fb7185;
+      --accent-2: #fbbf24;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --btn-text: #0f172a;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      --result-bg: rgba(16, 185, 129, 0.09);
+      --result-border: rgba(16, 185, 129, 0.35);
+      --result-label: #6ee7b7;
+      --url-bg: rgba(0, 0, 0, 0.35);
+      --phone-border: #1e293b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      transition: background 0.4s ease, color 0.35s ease;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
+
+    svg.lucide {
+      width: 17px;
+      height: 17px;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .topbar-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .back-link:hover { color: var(--text); border-color: var(--accent); }
+
+    .mode-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .panel h2 svg.lucide { color: var(--accent); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .photo-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--btn-text);
+      flex: 1;
+    }
+
+    .btn-secondary {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Output Box */
+    .result-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--result-bg);
+      border: 1px solid var(--result-border);
+      display: none;
+    }
+
+    .result-box.show { display: block; }
+    .result-box label { color: var(--result-label); }
+
+    .url-out {
+      font-size: 12.5px;
+      word-break: break-all;
+      background: var(--url-bg);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 8px;
+      color: var(--text);
+      max-height: 80px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .qr-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .qr-wrap img {
+      width: 96px;
+      height: 96px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Live Mobile Preview */
+    .phone-frame {
+      width: 100%;
+      max-width: 360px;
+      height: 680px;
+      margin: 0 auto;
+      border-radius: 34px;
+      border: 8px solid var(--phone-border);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .phone-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="topbar-title">
+        <span class="topbar-icon"><i data-lucide="wand-2"></i></span>
+        <span>Tool Tạo Link Quà Tặng (Nội Bộ)</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="mode-btn" id="modeToggle" aria-label="Chuyển chế độ sáng tối" title="Chuyển chế độ Sáng / Tối">
+          <i data-lucide="moon"></i>
+        </button>
+        <a class="back-link" href="index.html">
+          <i data-lucide="arrow-left"></i>
+          <span>Trang bán hàng</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Left: Form -->
+      <section class="panel">
+        <h2><i data-lucide="sliders-horizontal"></i><span>1. Nhập thông tin khách hàng</span></h2>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="theme">Chủ đề giao diện</label>
+            <select id="theme">
+              <option value="newyear2027">Chúc Mừng Năm Mới 2027</option>
+              <option value="love">Kỷ Niệm Tình Yêu (Đếm ngày yêu)</option>
+              <option value="birthday">Chúc Mừng Sinh Nhật</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="music">Nhạc nền hộp nhạc</label>
+            <select id="music">
+              <option value="wewish">We Wish You a Merry Christmas</option>
+              <option value="jingle">Jingle Bells (Giáng Sinh)</option>
+              <option value="romantic">Giai điệu Lãng Mạn</option>
+              <option value="birthday">Happy Birthday</option>
+              <option value="none">Không phát nhạc</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="date">Ngày mốc (Đếm ngược / Ngày yêu)</label>
+          <input type="date" id="date" value="2027-01-01" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="to">Tên người nhận</label>
+            <input type="text" id="to" placeholder="VD: Minh Anh" value="Minh Anh" />
+          </div>
+          <div class="field">
+            <label for="from">Tên người gửi</label>
+            <input type="text" id="from" placeholder="VD: Hoàng Nam" value="Hoàng Nam" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="title">Tiêu đề chính</label>
+          <input type="text" id="title" value="Chúc Mừng Năm Mới 2027" />
+        </div>
+
+        <div class="field">
+          <label for="message">Lời nhắn cá nhân hóa</label>
+          <textarea id="message">Cảm ơn cậu vì đã đồng hành cùng tớ suốt năm 2026 vừa qua.
+
+Chúc cậu năm mới 2027 thật nhiều sức khỏe, bình an, lúc nào cũng cười thật tươi và đạt được mọi ước mơ nhé!</textarea>
+        </div>
+
+        <div class="field">
+          <label>Ảnh kỷ niệm Polaroid (Tùy chọn — Gói 59k trở lên)</label>
+          <div class="photo-row">
+            <input type="url" class="photo-url" placeholder="Link ảnh 1 (https://...)" />
+            <input type="text" class="photo-cap" placeholder="Chú thích 1 (VD: Đà Lạt 2026)" />
+          </div>
+          <div class="photo-row">
+            <input type="url" class="photo-url" placeholder="Link ảnh 2 (https://...)" />
+            <input type="text" class="photo-cap" placeholder="Chú thích 2" />
+          </div>
+          <div class="photo-row">
+            <input type="url" class="photo-url" placeholder="Link ảnh 3 (https://...)" />
+            <input type="text" class="photo-cap" placeholder="Chú thích 3" />
+          </div>
+          <div class="photo-row">
+            <input type="url" class="photo-url" placeholder="Link ảnh 4 (https://...)" />
+            <input type="text" class="photo-cap" placeholder="Chú thích 4" />
+          </div>
+          <p class="hint">Mẹo: Upload ảnh khách gửi lên <strong>postimages.org</strong> hoặc <strong>imgbb.com</strong> (miễn phí) rồi dán Direct Link vào đây.</p>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="generateBtn">
+            <i data-lucide="sparkles"></i>
+            <span>Tạo Link & Cập Nhật Preview</span>
+          </button>
+          <button class="btn btn-secondary" id="openTabBtn">
+            <i data-lucide="external-link"></i>
+            <span>Mở tab mới</span>
+          </button>
+        </div>
+
+        <div class="result-box" id="resultBox">
+          <label>Link quà tặng hoàn chỉnh (gửi khách):</label>
+          <div class="url-out" id="urlOut"></div>
+          <div class="btn-row" style="margin-top: 0;">
+            <button class="btn btn-primary" id="copyBtn">
+              <i data-lucide="copy"></i>
+              <span>Copy Link</span>
+            </button>
+          </div>
+          <div class="qr-wrap">
+            <img id="qrImg" alt="QR Code" />
+            <div>
+              <div style="font-size: 13.5px; font-weight: 600; margin-bottom: 4px;">Mã QR gửi kèm khách</div>
+              <p class="hint" style="margin-top: 0;">Chuột phải vào ảnh QR → Lưu ảnh để gửi kèm cho khách (tăng sự chuyên nghiệp).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Live Phone Preview -->
+      <section class="panel">
+        <h2 style="justify-content: center;"><i data-lucide="smartphone"></i><span>2. Xem trước trên điện thoại</span></h2>
+        <div class="phone-frame">
+          <iframe id="previewFrame" src="card.html?theme=newyear2027" title="Xem trước thiệp"></iframe>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Mode Toggle
+    const root = document.documentElement;
+    const modeToggle = document.getElementById('modeToggle');
+
+    function applyMode(mode) {
+      root.setAttribute('data-mode', mode);
+      localStorage.setItem('linkqua_mode', mode);
+      modeToggle.innerHTML = mode === 'dark'
+        ? '<i data-lucide="sun"></i>'
+        : '<i data-lucide="moon"></i>';
+      lucide.createIcons();
+      // Refresh iframe so it picks up the synced localStorage mode
+      const frame = document.getElementById('previewFrame');
+      if (frame && frame.contentWindow) {
+        try {
+          frame.contentWindow.document.documentElement.setAttribute('data-mode', mode);
+        } catch {}
+      }
+    }
+
+    applyMode(localStorage.getItem('linkqua_mode') || 'light');
+    modeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+      if (!document.startViewTransition) {
+        applyMode(next);
+        return;
+      }
+      const rect = modeToggle.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const maxRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+      const transition = document.startViewTransition(() => applyMode(next));
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${maxRadius}px at ${x}px ${y}px)`
+            ]
+          },
+          {
+            duration: 550,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      });
+    });
+
+    // Builder Logic
+    const DEFAULTS = {
+      newyear2027: {
+        title: 'Chúc Mừng Năm Mới 2027',
+        date: '2027-01-01',
+        music: 'wewish',
+        message: 'Cảm ơn cậu vì đã đồng hành cùng tớ suốt năm 2026 vừa qua.\n\nChúc cậu năm mới 2027 thật nhiều sức khỏe, bình an, lúc nào cũng cười thật tươi và đạt được mọi ước mơ nhé!'
+      },
+      love: {
+        title: 'Cảm Ơn Vì Đã Đến Bên Anh',
+        date: '2025-06-14',
+        music: 'romantic',
+        message: 'Mỗi ngày ở bên em đều là một ngày đáng nhớ. Cảm ơn em đã luôn lắng nghe và làm thế giới của anh trở nên ấm áp hơn rất nhiều.\n\nThương em nhiều lắm!'
+      },
+      birthday: {
+        title: 'Chúc Mừng Sinh Nhật!',
+        date: '',
+        music: 'birthday',
+        message: 'Chúc mừng sinh nhật người tuyệt vời nhất!\n\nTuổi mới chúc cậu luôn rạng rỡ, bình an, vui vẻ và đạt được mọi điều mong ước nhé!'
+      }
+    };
+
+    function encodeBase64Unicode(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      bytes.forEach(b => binary += String.fromCharCode(b));
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    let currentUrl = '';
+
+    function buildLink() {
+      const theme = document.getElementById('theme').value;
+      const music = document.getElementById('music').value;
+      const to = document.getElementById('to').value.trim() || 'Bạn';
+      const from = document.getElementById('from').value.trim() || 'Người thương';
+      const title = document.getElementById('title').value.trim() || DEFAULTS[theme].title;
+      const dateVal = document.getElementById('date').value;
+      const message = document.getElementById('message').value.trim();
+
+      const urls = document.querySelectorAll('.photo-url');
+      const caps = document.querySelectorAll('.photo-cap');
+      const photos = [];
+      urls.forEach((u, i) => {
+        const url = u.value.trim();
+        if (url) photos.push({ url, caption: caps[i].value.trim() });
+      });
+
+      const payload = {
+        theme,
+        music,
+        to,
+        from,
+        title,
+        date: dateVal ? `${dateVal}T00:00:00` : '',
+        message,
+        photos
+      };
+
+      const encoded = encodeBase64Unicode(JSON.stringify(payload));
+      const baseUrl = new URL('card.html', window.location.href).href;
+      currentUrl = `${baseUrl}#d=${encoded}`;
+
+      document.getElementById('urlOut').textContent = currentUrl;
+      document.getElementById('resultBox').classList.add('show');
+      document.getElementById('previewFrame').src = `card.html?t=${Date.now()}#d=${encoded}`;
+      document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(currentUrl)}`;
+    }
+
+    document.getElementById('theme').addEventListener('change', (e) => {
+      const d = DEFAULTS[e.target.value];
+      document.getElementById('title').value = d.title;
+      document.getElementById('date').value = d.date;
+      document.getElementById('music').value = d.music;
+      document.getElementById('message').value = d.message;
+      buildLink();
+    });
+
+    document.getElementById('music').addEventListener('change', buildLink);
+
+    document.getElementById('generateBtn').addEventListener('click', buildLink);
+
+    document.getElementById('openTabBtn').addEventListener('click', () => {
+      if (!currentUrl) buildLink();
+      window.open(currentUrl, '_blank');
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      if (!currentUrl) buildLink();
+      const btn = document.getElementById('copyBtn');
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        btn.innerHTML = '<i data-lucide="check"></i><span>Đã copy link!</span>';
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.innerHTML = '<i data-lucide="copy"></i><span>Copy Link</span>';
+          lucide.createIcons();
+        }, 1800);
+      } catch {
+        alert('Hãy bôi đen và copy link ở ô phía trên nhé!');
+      }
+    });
+
+    buildLink();
+  </script>
+</body>
+</html>
