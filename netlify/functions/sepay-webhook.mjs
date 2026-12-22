@@ -1,4 +1,5 @@
 import { getStore } from "@netlify/blobs";
+import nodemailer from "nodemailer";
 
 export default async (req) => {
   if (req.method !== "POST") {
@@ -61,43 +62,44 @@ export default async (req) => {
       receivedAmount: transferAmount,
     });
 
-    // Optional: Send backup email with permanent link & QR via Resend API
-    const resendKey = Netlify.env.get("RESEND_API_KEY") || "";
-    const emailFrom = Netlify.env.get("EMAIL_FROM") || "LinkQua <onboarding@resend.dev>";
-    if (resendKey && order.email) {
+    // Send backup email with permanent link & QR via Gmail App Password (0đ, sends to any customer)
+    const gmailUser = Netlify.env.get("GMAIL_USER") || "";
+    const gmailPass = Netlify.env.get("GMAIL_APP_PASSWORD") || "";
+    if (gmailUser && gmailPass && order.email) {
       const baseOrigin = order.siteOrigin || new URL(req.url).origin;
       const cardUrl = `${baseOrigin}/card.html?id=${orderCode}`;
       const qrImg = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(cardUrl)}`;
       const toName = order.cardData?.to || "người thương";
 
       try {
-        await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${resendKey}`,
-            "Content-Type": "application/json",
+        const transporter = nodemailer.createTransport({
+          service: "gmail",
+          auth: {
+            user: gmailUser,
+            pass: gmailPass.replace(/\s+/g, ""),
           },
-          body: JSON.stringify({
-            from: emailFrom,
-            to: [order.email],
-            subject: `Link thiệp quà tặng gửi ${toName} (Mã đơn ${orderCode})`,
-            html: `
-              <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#0f172a;">
-                <h2 style="color:#e11d48;margin-bottom:8px;">Thanh toán thành công!</h2>
-                <p>Cảm ơn bạn đã tạo thiệp trên <strong>LinkQuà</strong>. Dưới đây là đường link vĩnh viễn và mã QR để bạn gửi cho <strong>${toName}</strong>:</p>
-                <p style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:8px;word-break:break-all;">
-                  <a href="${cardUrl}" style="color:#e11d48;font-weight:bold;">${cardUrl}</a>
-                </p>
-                <div style="text-align:center;margin:20px 0;">
-                  <img src="${qrImg}" alt="QR Code" width="180" height="180" style="border:1px solid #e2e8f0;border-radius:10px;padding:6px;" />
-                </div>
-                <p style="font-size:12px;color:#64748b;">Mã đơn hàng: <strong>${orderCode}</strong>. Hãy lưu lại email này để mở lại link bất cứ lúc nào.</p>
+        });
+
+        await transporter.sendMail({
+          from: `"LinkQuà" <${gmailUser}>`,
+          to: order.email,
+          subject: `Link thiệp quà tặng gửi ${toName} (Mã đơn ${orderCode})`,
+          html: `
+            <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#0f172a;">
+              <h2 style="color:#e11d48;margin-bottom:8px;">Thanh toán thành công!</h2>
+              <p>Cảm ơn bạn đã tạo thiệp trên <strong>LinkQuà</strong>. Dưới đây là đường link vĩnh viễn và mã QR để bạn gửi cho <strong>${toName}</strong>:</p>
+              <p style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:8px;word-break:break-all;">
+                <a href="${cardUrl}" style="color:#e11d48;font-weight:bold;">${cardUrl}</a>
+              </p>
+              <div style="text-align:center;margin:20px 0;">
+                <img src="${qrImg}" alt="QR Code" width="180" height="180" style="border:1px solid #e2e8f0;border-radius:10px;padding:6px;" />
               </div>
-            `,
-          }),
+              <p style="font-size:12px;color:#64748b;">Mã đơn hàng: <strong>${orderCode}</strong>. Hãy lưu lại email này để mở lại link bất cứ lúc nào.</p>
+            </div>
+          `,
         });
       } catch (mailErr) {
-        console.warn("Failed to send backup email:", mailErr);
+        console.warn("Failed to send Gmail backup email:", mailErr);
       }
     }
 
